@@ -114,3 +114,8 @@
     padding-top: 1rem !important;
     padding-bottom: 1rem !important;
 }
+
+.table-scroll {
+    max-height: 60vh;
+    overflow-y: auto;
+}

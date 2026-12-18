@@ -11,7 +11,7 @@ use Spatie\Permission\Models\Role;
 
 class SettingsRequest extends FormRequest
 {
-    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'billing', 'network'];
+    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'subscribers', 'billing', 'network'];
 
     public function authorize(): bool
     {
@@ -79,6 +79,11 @@ class SettingsRequest extends FormRequest
                 'invoice_prefix' => ['required', 'alpha_dash', 'max:10'],
                 'receipt_prefix' => ['required', 'alpha_dash', 'max:10'],
             ],
+            'subscribers' => [
+                'code_prefix' => ['required', 'alpha_dash', 'max:8'],
+                'connection_charge' => ['required', 'numeric', 'min:0', 'max:999999'],
+                'shift_charge' => ['required', 'numeric', 'min:0', 'max:999999'],
+            ],
             'network' => [
                 'demo_mode' => ['boolean'],
                 'api_timeout' => ['required', 'integer', 'between:2,30'],
@@ -100,6 +105,9 @@ class SettingsRequest extends FormRequest
             'grace_days' => __('Grace days'),
             'fixed_day' => __('Billing date'),
             'api_timeout' => __('Router API timeout'),
+            'code_prefix' => __('Subscriber ID prefix'),
+            'connection_charge' => __('Default connection charge'),
+            'shift_charge' => __('Default shifting charge'),
         ];
     }
 }

@@ -6,6 +6,7 @@
         'modules' => ['Modules', 'grid'],
         'security' => ['Security', 'shield-lock'],
         'sms' => ['SMS Gateway', 'chat-dots'],
+        'subscribers' => ['Subscribers', 'people'],
         'billing' => ['Billing Rules', 'receipt'],
         'network' => ['Network', 'router'],
     ];

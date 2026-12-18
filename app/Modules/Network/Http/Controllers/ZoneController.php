@@ -70,6 +70,22 @@ class ZoneController extends Controller
     }
 
     /**
+     * Top-bar zone switcher: remembers the working zone for this session.
+     */
+    public function switch(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['zone_id' => ['nullable', 'integer', 'exists:zones,id']]);
+
+        if (empty($data['zone_id'])) {
+            $request->session()->forget('zone_id');
+        } else {
+            $request->session()->put('zone_id', (int) $data['zone_id']);
+        }
+
+        return back();
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function formData(?Zone $zone = null): array

@@ -59,4 +59,5 @@ $theme-colors: map-merge($theme-colors, $custom-colors);
 @import 'components/command-palette';
 @import 'components/empty-state';
 @import 'components/plugins';
+@import 'components/details';
 @import 'print';

@@ -24,6 +24,7 @@ import { initCommandPalette } from './modules/command-palette';
 import { initRemoteModals, initRemoteOffcanvas } from './modules/remote-modal';
 import { initAjaxForms } from './modules/ajax-form';
 import { initRouterProfiles } from './modules/router-profiles';
+import { initPackageQuote } from './modules/package-quote';
 
 window.bootstrap = bootstrap;
 window.Mkodex = { toast, confirm: confirmDialog };
@@ -43,6 +44,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initRemoteOffcanvas();
     initAjaxForms();
     initRouterProfiles();
+    // FilePond is only loaded on pages with upload fields.
+    if (document.querySelector('input[data-filepond]')) {
+        import('./modules/uploads').then(({ initUploads }) => initUploads(document));
+    }
+    initPackageQuote();
 
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 });

@@ -84,3 +84,16 @@
         }
     }
 }
+
+.zone-menu {
+    max-height: 60vh;
+    min-width: 14rem;
+    overflow-y: auto;
+}
+
+.zone-switcher {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

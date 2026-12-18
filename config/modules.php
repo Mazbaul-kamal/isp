@@ -79,4 +79,34 @@ return [
         ],
     ],
 
+    'subscribers' => [
+        'name' => 'Subscribers',
+        'toggleable' => false,
+        'permissions' => [
+            'subscribers.view' => 'View subscribers',
+            'subscribers.create' => 'Add subscribers',
+            'subscribers.update' => 'Edit subscribers',
+            'subscribers.delete' => 'Delete subscribers',
+            'subscribers.status' => 'Activate, suspend and terminate subscribers',
+            'subscribers.package' => 'Change subscriber packages',
+            'subscribers.kyc' => 'View NID and documents',
+            'subscribers.import' => 'Import subscribers (Excel and router)',
+            'subscribers.sync' => 'Sync subscribers to routers',
+            'connections.view' => 'View new connection requests',
+            'connections.manage' => 'Manage new connection requests',
+        ],
+        'navigation' => [
+            [
+                'group' => 'Customers',
+                'order' => 10,
+                'items' => [
+                    ['label' => 'Subscribers', 'route' => 'subscribers.index', 'active' => 'subscribers.*', 'icon' => 'people-fill', 'permission' => 'subscribers.view'],
+                    ['label' => 'New Connections', 'route' => 'connections.index', 'active' => 'connections.*', 'icon' => 'plug', 'permission' => 'connections.view'],
+                    ['label' => 'Import', 'route' => 'subscriber-imports.create', 'active' => 'subscriber-imports.*', 'icon' => 'cloud-upload', 'permission' => 'subscribers.import'],
+                    ['label' => 'Router Sync Log', 'route' => 'sync-logs.index', 'active' => 'sync-logs.*', 'icon' => 'arrow-repeat', 'permission' => 'subscribers.sync'],
+                ],
+            ],
+        ],
+    ],
+
 ];

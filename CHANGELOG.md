@@ -2,6 +2,20 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.3.0] - 2026-12-19
+
+### Added
+- Subscribers: profile with NID, photo and documents (KYC), contact, connection address, zone, box/port, ONU MAC/serial, PPPoE or static IP account, connection date, billing day and monthly discount.
+- Subscriber list with search (name, mobile, PPPoE, NID), status/zone/package/router/expiry filters, status counts, bulk router sync and Excel/CSV/PDF export.
+- Activate, suspend (with optional resume date), terminate; every change logged with reason. Suspensions end automatically.
+- Package change with pro-rata amount for the days left, applied on the router at once.
+- Shift to a new address, zone, box or router (the account moves between routers).
+- Every router change is queued, retried up to 5 times and shown in the Router Sync Log, with retry buttons.
+- New connection workflow: request → survey → installation (technician and time) → connection charge → subscriber.
+- Import from Excel/CSV (with template and row-by-row error report) and from existing MikroTik PPPoE/hotspot accounts.
+- Top-bar zone switcher that limits subscriber and connection lists to one zone.
+- Settings → Subscribers: ID prefix, default connection and shifting charges.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

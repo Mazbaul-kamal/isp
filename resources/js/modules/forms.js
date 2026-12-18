@@ -55,12 +55,15 @@ function initDates(root) {
             return;
         }
 
+        const withTime = el.dataset.datepicker === 'datetime';
+
         flatpickr(el, {
             locale: bn ? Bengali : 'default',
             mode: el.dataset.datepicker === 'range' ? 'range' : 'single',
-            dateFormat: 'Y-m-d',
+            enableTime: withTime,
+            dateFormat: withTime ? 'Y-m-d H:i' : 'Y-m-d',
             altInput: true,
-            altFormat: 'd M Y',
+            altFormat: withTime ? 'd M Y, h:i K' : 'd M Y',
             allowInput: true,
             onChange: () => el.dispatchEvent(new Event('change', { bubbles: true })),
         });

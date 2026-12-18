@@ -18,6 +18,32 @@
     </button>
 
     <div class="topbar-actions">
+        {{-- Zone switcher: limits subscriber and connection lists to one zone and its sub-zones --}}
+        @can('subscribers.view')
+            @php
+                $zoneOptions = App\Modules\Network\Models\Zone::treeOptions();
+                $currentZone = session('zone_id');
+            @endphp
+            @if ($zoneOptions)
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-ghost zone-switcher" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('Working zone') }}">
+                        <i class="bi bi-geo-alt"></i>
+                        <span class="d-none d-lg-inline">{{ $currentZone && isset($zoneOptions[$currentZone]) ? trim($zoneOptions[$currentZone], " \u{2014}") : __('All zones') }}</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end zone-menu">
+                        <form method="POST" action="{{ route('zones.switch') }}" data-no-loading>
+                            @csrf
+                            <button type="submit" name="zone_id" value="" class="dropdown-item {{ $currentZone ? '' : 'active' }}"><i class="bi bi-globe2 me-2"></i>{{ __('All zones') }}</button>
+                            <div class="dropdown-divider"></div>
+                            @foreach ($zoneOptions as $zoneId => $zoneLabel)
+                                <button type="submit" name="zone_id" value="{{ $zoneId }}" class="dropdown-item {{ (int) $currentZone === (int) $zoneId ? 'active' : '' }}">{{ $zoneLabel }}</button>
+                            @endforeach
+                        </form>
+                    </div>
+                </div>
+            @endif
+        @endcan
+
         {{-- Language --}}
         <form method="POST" action="{{ route('locale.update', app()->getLocale() === 'bn' ? 'en' : 'bn') }}" data-no-loading>
             @csrf

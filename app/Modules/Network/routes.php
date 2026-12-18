@@ -13,6 +13,7 @@ Route::middleware(['auth', '2fa.admin'])->group(function () {
     Route::post('routers/{router}/import-pools', [RouterController::class, 'importPools'])->name('routers.import-pools');
     Route::resource('routers', RouterController::class);
 
+    Route::post('zones/switch', [ZoneController::class, 'switch'])->name('zones.switch');
     Route::resource('zones', ZoneController::class)->except('show');
     Route::resource('nodes', NetworkNodeController::class)->except('show');
 

@@ -87,6 +87,10 @@
         line-height: 1.2;
     }
 
+    &.stat-card-compact .stat-value {
+        font-size: 1.15rem;
+    }
+
     .stat-trend {
         font-size: 0.78rem;
         font-weight: 500;

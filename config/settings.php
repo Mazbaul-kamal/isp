@@ -50,6 +50,10 @@ return [
     'network.api_timeout' => 5,
 
     // Billing rules (used from Phase 4)
+    'subscribers.code_prefix' => 'C',
+    'subscribers.connection_charge' => 1000,
+    'subscribers.shift_charge' => 300,
+
     'billing.cycle' => 'billing_day',
     'billing.fixed_day' => 1,
     'billing.grace_days' => 3,

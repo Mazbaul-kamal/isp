@@ -1,0 +1,130 @@
+// Label/value lists, activity timeline and document tiles (subscriber profile and similar pages).
+
+.detail-list {
+    dt {
+        color: var(--bs-secondary-color);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    dd {
+        margin-bottom: 0.5rem;
+    }
+}
+
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+
+    &::before {
+        background: var(--bs-border-color);
+        bottom: 0.5rem;
+        content: '';
+        left: 0.95rem;
+        position: absolute;
+        top: 0.5rem;
+        width: 1px;
+    }
+}
+
+.timeline-item {
+    display: flex;
+    gap: 0.85rem;
+    padding-bottom: 1rem;
+    position: relative;
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+}
+
+.timeline-icon {
+    align-items: center;
+    background: var(--bs-primary-bg-subtle);
+    border-radius: 50%;
+    color: var(--bs-primary-text-emphasis);
+    display: inline-flex;
+    flex: 0 0 1.9rem;
+    font-size: 0.85rem;
+    height: 1.9rem;
+    justify-content: center;
+    position: relative;
+}
+
+.document-tile {
+    border: 1px solid var(--bs-border-color);
+    border-radius: $border-radius;
+    overflow: hidden;
+}
+
+.document-preview {
+    align-items: center;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    display: flex;
+    font-size: 2.5rem;
+    height: 8rem;
+    justify-content: center;
+
+    img {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+    }
+}
+
+.stage-steps {
+    counter-reset: step;
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    overflow-x: auto;
+    padding: 0;
+}
+
+.stage-step {
+    align-items: center;
+    color: var(--bs-secondary-color);
+    display: flex;
+    flex: 1 1 0;
+    gap: 0.5rem;
+    min-width: 8rem;
+
+    &::before {
+        align-items: center;
+        border: 2px solid var(--bs-border-color);
+        border-radius: 50%;
+        content: counter(step);
+        counter-increment: step;
+        display: inline-flex;
+        flex: 0 0 1.8rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        height: 1.8rem;
+        justify-content: center;
+    }
+
+    &.done {
+        color: var(--bs-body-color);
+
+        &::before {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+            content: '\2713';
+        }
+    }
+
+    &.current {
+        color: var(--bs-body-color);
+        font-weight: 600;
+
+        &::before {
+            border-color: $primary;
+            color: $primary;
+        }
+    }
+}
