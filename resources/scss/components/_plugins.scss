@@ -46,16 +46,47 @@ div.dt-container {
 }
 
 .ts-control {
-    border-color: $input-border-color !important;
     border-radius: $border-radius !important;
     padding: 0.45rem 0.75rem !important;
-    background: var(--mk-surface) !important;
+    background-color: var(--mk-surface) !important;
     color: var(--bs-body-color) !important;
     min-height: 2.4rem;
 
     [data-bs-theme='dark'] & {
         border-color: rgba($slate-400, 0.24) !important;
     }
+}
+
+// Tom Select's Bootstrap theme draws the border on the wrapper; ours draws it on the control.
+html .ts-wrapper.form-select:not(.disabled) .ts-control,
+html .ts-wrapper.form-control:not(.disabled) .ts-control {
+    border: $input-border-width solid $input-border-color !important;
+    background-color: var(--mk-surface) !important;
+}
+
+html[data-bs-theme='dark'] .ts-wrapper:not(.disabled) .ts-control {
+    border-color: rgba($slate-400, 0.24) !important;
+}
+
+html .ts-wrapper.focus .ts-control {
+    border-color: $primary !important;
+}
+
+html .ts-wrapper .ts-control.is-invalid,
+html .ts-wrapper.is-invalid .ts-control {
+    border-color: $form-feedback-invalid-color !important;
+}
+
+html .ts-wrapper.form-select.single:not(.disabled) .ts-control {
+    padding-right: 2.25rem !important;
+    background-image: escape-svg($form-select-indicator) !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+}
+
+html[data-bs-theme='dark'] .ts-wrapper.form-select.single:not(.disabled) .ts-control {
+    background-image: escape-svg($form-select-indicator-dark) !important;
 }
 
 .ts-wrapper.focus .ts-control {

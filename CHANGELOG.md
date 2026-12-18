@@ -2,6 +2,23 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.2.0] - 2026-12-18
+
+### Added
+- Network module: routers (MikroTik RouterOS API or FreeRADIUS) with encrypted credentials, test connection, live status, CPU and memory, active sessions, profiles and IP-pool import.
+- Router health check every 5 minutes (`php artisan network:check-routers`).
+- `NetworkDriver` contract with MikroTik, FreeRADIUS (SQL) and demo drivers. MikroTik handles PPPoE secrets, hotspot users and static-IP queues, and blocks static IPs with the `MKODEX-BLOCKED` address list.
+- Demo mode (Settings → Network) simulates routers so training never touches real equipment. Router API timeout setting.
+- Zones and areas in a tree, linked to upazilas.
+- POP, OLT, switch, splitter and box records with ports, map coordinates and uplink.
+- Packages with Bangla name, speed, price, validity, router profile (loaded live from the router), portal visibility and activate/deactivate.
+- IP pools (dynamic and static/public) with range check and monthly static-IP charge.
+- Side-drawer forms that save without leaving the list.
+
+### Fixed
+- Searchable dropdowns now show their border and arrow in light and dark mode.
+- Dashboard group stays at the top of the sidebar.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

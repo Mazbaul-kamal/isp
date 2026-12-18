@@ -45,6 +45,10 @@ return [
     'sms.api_key' => null,
     'sms.api_url' => '',
 
+    // Network
+    'network.demo_mode' => false,
+    'network.api_timeout' => 5,
+
     // Billing rules (used from Phase 4)
     'billing.cycle' => 'billing_day',
     'billing.fixed_day' => 1,

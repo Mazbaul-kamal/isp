@@ -11,7 +11,7 @@ use Spatie\Permission\Models\Role;
 
 class SettingsRequest extends FormRequest
 {
-    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'billing'];
+    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'billing', 'network'];
 
     public function authorize(): bool
     {
@@ -24,8 +24,8 @@ class SettingsRequest extends FormRequest
             $this->merge(['phone' => BdPhone::normalize($this->input('phone'))]);
         }
 
-        foreach (['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins'] as $flag) {
-            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security'], true)) {
+        foreach (['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode'] as $flag) {
+            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network'], true)) {
                 $this->merge([$flag => $this->boolean($flag)]);
             }
         }
@@ -79,6 +79,10 @@ class SettingsRequest extends FormRequest
                 'invoice_prefix' => ['required', 'alpha_dash', 'max:10'],
                 'receipt_prefix' => ['required', 'alpha_dash', 'max:10'],
             ],
+            'network' => [
+                'demo_mode' => ['boolean'],
+                'api_timeout' => ['required', 'integer', 'between:2,30'],
+            ],
             default => [],
         };
     }
@@ -95,6 +99,7 @@ class SettingsRequest extends FormRequest
             'api_key' => __('API key'),
             'grace_days' => __('Grace days'),
             'fixed_day' => __('Billing date'),
+            'api_timeout' => __('Router API timeout'),
         ];
     }
 }

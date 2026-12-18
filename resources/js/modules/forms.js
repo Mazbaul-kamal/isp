@@ -4,7 +4,7 @@ import { Bengali } from 'flatpickr/dist/l10n/bn.js';
 import { locale, t } from './i18n';
 
 function initLoadingButtons(root) {
-    root.querySelectorAll('form:not([data-no-loading])').forEach((form) => {
+    root.querySelectorAll('form:not([data-no-loading]):not([data-ajax])').forEach((form) => {
         if (form.dataset.loadingBound) {
             return;
         }

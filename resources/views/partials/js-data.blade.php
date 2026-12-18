@@ -4,7 +4,8 @@
         'Are you sure?', 'Yes, continue', 'Cancel', 'Loading…', 'No results found', 'Pages', 'per page',
         'Showing _START_ to _END_ of _TOTAL_', 'filtered from _MAX_', 'No entries', 'Nothing found',
         'Try a different search or clear the filters.', 'No records yet', 'Select row', 'Could not load data. Please refresh.',
-        'Could not load. Please try again.', 'Show password', 'Hide password',
+        'Could not load. Please try again.', 'Show password', 'Hide password', 'Something went wrong', 'Saved', ':count profiles loaded. Start typing in Profile name to pick one.',
+        'Could not save. Check your connection and try again.',
     ])->mapWithKeys(fn ($s) => [$s => __($s)]);
 
     $statusMessages = [

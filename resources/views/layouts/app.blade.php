@@ -36,6 +36,8 @@
         </div>
     </div>
 
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="remote-offcanvas" aria-label="{{ __('Form') }}"></div>
+
     @include('partials.js-data')
     @stack('scripts')
 </body>

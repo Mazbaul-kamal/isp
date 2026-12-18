@@ -7,6 +7,7 @@
         'security' => ['Security', 'shield-lock'],
         'sms' => ['SMS Gateway', 'chat-dots'],
         'billing' => ['Billing Rules', 'receipt'],
+        'network' => ['Network', 'router'],
     ];
     $canUpdate = auth()->user()->can('settings.update');
 @endphp

@@ -34,6 +34,7 @@ return [
         'navigation' => [
             [
                 'group' => 'Overview',
+                'order' => 0,
                 'items' => [
                     ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => 'speedometer2', 'permission' => 'dashboard.view'],
                 ],
@@ -47,6 +48,32 @@ return [
                     ['label' => 'Settings', 'route' => 'settings.edit', 'active' => 'settings.*', 'icon' => 'gear', 'permission' => 'settings.view'],
                     ['label' => 'Audit Log', 'route' => 'audit.index', 'active' => 'audit.*', 'icon' => 'clock-history', 'permission' => 'audit.view'],
                     ['label' => 'About', 'route' => 'about', 'icon' => 'info-circle'],
+                ],
+            ],
+        ],
+    ],
+
+    'network' => [
+        'name' => 'Network',
+        'toggleable' => false,
+        'permissions' => [
+            'routers.view' => 'View routers and IP pools',
+            'routers.manage' => 'Add, edit and delete routers and IP pools',
+            'zones.view' => 'View zones and network equipment',
+            'zones.manage' => 'Manage zones and network equipment',
+            'packages.view' => 'View packages',
+            'packages.manage' => 'Manage packages',
+        ],
+        'navigation' => [
+            [
+                'group' => 'Network',
+                'order' => 40,
+                'items' => [
+                    ['label' => 'Routers', 'route' => 'routers.index', 'active' => 'routers.*', 'icon' => 'router', 'permission' => 'routers.view'],
+                    ['label' => 'Zones & Areas', 'route' => 'zones.index', 'active' => 'zones.*', 'icon' => 'geo-alt', 'permission' => 'zones.view'],
+                    ['label' => 'POP, OLT & Boxes', 'route' => 'nodes.index', 'active' => 'nodes.*', 'icon' => 'diagram-3', 'permission' => 'zones.view'],
+                    ['label' => 'Packages', 'route' => 'packages.index', 'active' => 'packages.*', 'icon' => 'speedometer', 'permission' => 'packages.view'],
+                    ['label' => 'IP Pools', 'route' => 'pools.index', 'active' => 'pools.*', 'icon' => 'hdd-network', 'permission' => 'routers.view'],
                 ],
             ],
         ],

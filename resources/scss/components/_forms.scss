@@ -115,3 +115,14 @@
     padding: 1rem;
     columns: 2;
 }
+
+.offcanvas-form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+
+    .offcanvas-body {
+        overflow-y: auto;
+    }
+}

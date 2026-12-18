@@ -21,7 +21,9 @@ import { initConfirm, confirmDialog } from './modules/confirm';
 import { initForms } from './modules/forms';
 import { initDataTables } from './modules/datatable';
 import { initCommandPalette } from './modules/command-palette';
-import { initRemoteModals } from './modules/remote-modal';
+import { initRemoteModals, initRemoteOffcanvas } from './modules/remote-modal';
+import { initAjaxForms } from './modules/ajax-form';
+import { initRouterProfiles } from './modules/router-profiles';
 
 window.bootstrap = bootstrap;
 window.Mkodex = { toast, confirm: confirmDialog };
@@ -38,6 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initDataTables();
     initCommandPalette();
     initRemoteModals();
+    initRemoteOffcanvas();
+    initAjaxForms();
+    initRouterProfiles();
 
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 });
