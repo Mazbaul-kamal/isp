@@ -1,0 +1,24 @@
+@media print {
+    .app-sidebar,
+    .app-topbar,
+    .app-footer,
+    .table-toolbar,
+    .table-footer,
+    .page-header .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    .app-main {
+        margin-left: 0 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 0 !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+}

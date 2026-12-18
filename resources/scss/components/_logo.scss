@@ -1,0 +1,53 @@
+.mk-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+
+    .mk-logo-mark {
+        flex-shrink: 0;
+    }
+
+    .mk-logo-bg { fill: $primary; }
+    .mk-logo-bg-mono { fill: currentColor; }
+    .mk-logo-stroke { stroke: #fff; }
+    .mk-logo-dot { fill: $accent; }
+
+    .logo-word {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: var(--bs-emphasis-color);
+    }
+
+    .mk-logo-product {
+        color: var(--mk-accent);
+        font-weight: 600;
+        margin-left: 0.2em;
+    }
+}
+
+.mk-logo-sm { .mk-logo-mark { width: 22px; height: 22px; } .logo-word { font-size: 0.95rem; } }
+.mk-logo-md { .mk-logo-mark { width: 30px; height: 30px; } .logo-word { font-size: 1.15rem; } }
+.mk-logo-lg { .mk-logo-mark { width: 40px; height: 40px; } .logo-word { font-size: 1.5rem; } }
+
+.client-name {
+    font-weight: 650;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--bs-emphasis-color);
+}
+
+.client-logo {
+    max-height: 32px;
+    width: auto;
+}
+
+.client-logo-dark {
+    display: none;
+}
+
+[data-bs-theme='dark'] {
+    .client-logo-light { display: none; }
+    .client-logo-dark { display: inline; }
+}

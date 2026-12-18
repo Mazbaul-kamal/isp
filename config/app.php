@@ -13,7 +13,32 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Mkodex ISP'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mkodex Product Identity
+    |--------------------------------------------------------------------------
+    |
+    | The product name stays the same for every client install. The client's
+    | own company name and logo come from Settings → General.
+    |
+    */
+
+    'product_name' => 'Mkodex ISP',
+
+    'product_name_bn' => 'এমকোডেক্স আইএসপি',
+
+    'product_domain' => 'isp.mkodex.com',
+
+    'version' => '0.1.0',
+
+    'vendor' => [
+        'name' => 'Mkodex',
+        'website' => 'https://mkodex.com',
+        'support_email' => env('MKODEX_SUPPORT_EMAIL', 'support@mkodex.com'),
+        'support_phone' => env('MKODEX_SUPPORT_PHONE', ''),
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -65,7 +90,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'Asia/Dhaka'),
 
     /*
     |--------------------------------------------------------------------------
@@ -78,9 +103,11 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'bn'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+
+    'supported_locales' => ['bn', 'en'],
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

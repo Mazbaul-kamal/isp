@@ -1,0 +1,142 @@
+// DataTables (Bootstrap 5 styling) refinements
+div.dt-container {
+    .dt-processing {
+        background: var(--mk-surface);
+        border: 1px solid var(--bs-border-color);
+        box-shadow: var(--mk-shadow);
+        border-radius: $border-radius;
+        z-index: 5;
+    }
+
+    table.dataTable {
+        margin: 0 !important;
+        border-collapse: collapse !important;
+    }
+
+    table.dataTable thead > tr > th.dt-orderable-asc,
+    table.dataTable thead > tr > th.dt-orderable-desc {
+        cursor: pointer;
+    }
+
+    .dt-paging .pagination {
+        margin: 0;
+        --bs-pagination-padding-x: 0.65rem;
+        --bs-pagination-padding-y: 0.3rem;
+        --bs-pagination-font-size: 0.82rem;
+        --bs-pagination-border-radius: #{$border-radius};
+        --bs-pagination-active-bg: #{$primary};
+        --bs-pagination-active-border-color: #{$primary};
+        --bs-pagination-bg: var(--mk-surface);
+    }
+
+    .dt-length .form-select {
+        width: auto;
+        display: inline-block;
+        margin-right: 0.4rem;
+    }
+}
+
+// Tom Select
+.ts-wrapper.form-select,
+.ts-wrapper.form-control {
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+    background: none;
+}
+
+.ts-control {
+    border-color: $input-border-color !important;
+    border-radius: $border-radius !important;
+    padding: 0.45rem 0.75rem !important;
+    background: var(--mk-surface) !important;
+    color: var(--bs-body-color) !important;
+    min-height: 2.4rem;
+
+    [data-bs-theme='dark'] & {
+        border-color: rgba($slate-400, 0.24) !important;
+    }
+}
+
+.ts-wrapper.focus .ts-control {
+    border-color: $primary !important;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.18) !important;
+}
+
+.ts-dropdown {
+    background: var(--mk-surface-raised);
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+    border-radius: $border-radius;
+    box-shadow: $box-shadow-lg;
+
+    .active {
+        background: var(--bs-primary-bg-subtle);
+        color: var(--bs-primary-text-emphasis);
+    }
+}
+
+.ts-wrapper.multi .ts-control > .item {
+    background: var(--bs-primary-bg-subtle) !important;
+    color: var(--bs-primary-text-emphasis) !important;
+    border-radius: 0.3rem;
+    border: 0 !important;
+}
+
+// Flatpickr
+.flatpickr-calendar {
+    border-radius: $border-radius-lg;
+    box-shadow: $box-shadow-lg !important;
+    font-family: $font-family-sans-serif;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    background: $primary !important;
+    border-color: $primary !important;
+}
+
+.flatpickr-day.inRange {
+    background: rgba($primary, 0.12) !important;
+    border-color: transparent !important;
+    box-shadow: -5px 0 0 rgba($primary, 0.12), 5px 0 0 rgba($primary, 0.12) !important;
+}
+
+// SweetAlert2
+.swal2-popup {
+    border-radius: 1rem !important;
+    font-family: $font-family-sans-serif !important;
+    background: var(--mk-surface) !important;
+    color: var(--bs-body-color) !important;
+}
+
+.swal2-title {
+    color: var(--bs-emphasis-color) !important;
+    font-size: 1.2rem !important;
+}
+
+.swal2-html-container {
+    font-size: 0.92rem !important;
+    color: var(--bs-secondary-color) !important;
+}
+
+// Toasts
+.toast-stack {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1090;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .toast {
+        box-shadow: $box-shadow-lg;
+        border: 1px solid var(--bs-border-color);
+    }
+
+    .toast-icon {
+        font-size: 1.15rem;
+    }
+}

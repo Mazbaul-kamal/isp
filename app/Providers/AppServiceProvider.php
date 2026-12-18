@@ -2,23 +2,56 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Modules\Core\Policies\UserPolicy;
+use App\Modules\Core\Services\ModuleRegistry;
+use App\Modules\Core\Services\SettingsService;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        $this->app->singleton(SettingsService::class);
+        $this->app->singleton(ModuleRegistry::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Model::preventLazyLoading(! $this->app->isProduction());
+        Paginator::useBootstrapFive();
+
+        Password::defaults(fn () => Password::min(8)->letters()->numbers());
+
+        Gate::policy(User::class, UserPolicy::class);
+
+        // Super Admin (Mkodex) passes every permission check.
+        Gate::before(fn (User $user): ?bool => $user->hasRole('Super Admin') ? true : null);
+
+        Event::listen(Login::class, function (Login $event): void {
+            if ($event->user instanceof User) {
+                $event->user->forceFill([
+                    'last_login_at' => now(),
+                    'last_login_ip' => request()->ip(),
+                ])->saveQuietly();
+
+                activity('auth')->causedBy($event->user)->performedOn($event->user)->event('login')->log('Logged in');
+            }
+        });
+
+        Route::pattern('locale', 'bn|en');
+
+        View::composer('layouts.app', function ($view): void {
+            $user = auth()->user();
+            $view->with('navigation', app(ModuleRegistry::class)->navigationFor($user instanceof User ? $user : null));
+        });
     }
 }

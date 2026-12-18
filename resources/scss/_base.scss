@@ -1,0 +1,92 @@
+:root {
+    --mk-surface: #ffffff;
+    --mk-surface-raised: #ffffff;
+    --mk-sidebar-bg: #ffffff;
+    --mk-hover-bg: #{$slate-100};
+    --mk-shadow: #{$box-shadow};
+    --mk-accent: #{$accent};
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+:lang(bn) body {
+    // Bangla glyphs read small next to Latin: nudge size and line height.
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.01em;
+}
+
+::selection {
+    background: rgba($primary, 0.18);
+}
+
+:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    z-index: 2000;
+
+    &:focus {
+        left: 0.5rem;
+    }
+}
+
+.text-accent {
+    color: var(--mk-accent) !important;
+}
+
+.fw-medium {
+    font-weight: 500 !important;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.transition {
+    transition: all 0.18s ease;
+}
+
+.page-fade-in {
+    animation: mk-fade-in 0.25s ease;
+}
+
+@keyframes mk-fade-in {
+    // Movement only: content stays visible even if animations never run.
+    from {
+        transform: translateY(6px);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.text-2xs {
+    font-size: 0.72rem;
+}

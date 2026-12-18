@@ -1,0 +1,117 @@
+.form-control,
+.form-select {
+    background-color: var(--mk-surface);
+    box-shadow: $box-shadow-sm;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-label .required {
+    color: $danger;
+    margin-left: 0.15rem;
+}
+
+.form-text {
+    font-size: 0.78rem;
+}
+
+.invalid-feedback {
+    font-size: 0.78rem;
+}
+
+.form-switch .form-check-input {
+    width: 2.25em;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: $primary;
+    border-color: $primary;
+}
+
+.form-section {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--bs-border-color);
+
+    &:last-child {
+        border-bottom: 0;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .form-section-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.15rem;
+    }
+
+    .form-section-description {
+        font-size: 0.8rem;
+        color: var(--bs-secondary-color);
+        margin-bottom: 1rem;
+    }
+}
+
+.permission-group {
+    border: 1px solid var(--bs-border-color);
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    .permission-group-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        background: var(--bs-tertiary-bg);
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .permission-item {
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid var(--bs-border-color);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        code {
+            font-size: 0.72rem;
+            color: var(--bs-tertiary-color);
+        }
+    }
+}
+
+.logo-preview {
+    height: 64px;
+    border: 1px dashed var(--bs-border-color);
+    border-radius: $border-radius;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+
+    img {
+        max-height: 100%;
+        max-width: 100%;
+    }
+
+    &.on-dark {
+        background: $slate-900;
+    }
+}
+
+.qr-box svg {
+    width: 180px;
+    height: 180px;
+    background: #fff;
+    padding: 8px;
+    border-radius: $border-radius;
+}
+
+.recovery-codes {
+    font-family: $font-family-monospace;
+    background: var(--bs-tertiary-bg);
+    border-radius: $border-radius;
+    padding: 1rem;
+    columns: 2;
+}

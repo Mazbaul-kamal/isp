@@ -1,0 +1,66 @@
+// Dark mode palette (Bootstrap color modes: data-bs-theme="dark").
+[data-bs-theme='dark'] {
+    color-scheme: dark;
+    --bs-body-bg: #{$slate-950};
+    --bs-body-bg-rgb: #{to-rgb($slate-950)};
+    --bs-body-color: #{$slate-300};
+    --bs-body-color-rgb: #{to-rgb($slate-300)};
+    --bs-emphasis-color: #{$slate-50};
+    --bs-secondary-color: #{$slate-400};
+    --bs-tertiary-color: #{$slate-500};
+    --bs-secondary-bg: #{$slate-800};
+    --bs-tertiary-bg: #{$slate-900};
+    --bs-border-color: #{rgba($slate-400, 0.16)};
+    --bs-heading-color: #{$slate-50};
+    --bs-link-color: #{tint-color($primary, 35%)};
+    --bs-link-color-rgb: #{to-rgb(tint-color($primary, 35%))};
+    --bs-link-hover-color: #{tint-color($primary, 50%)};
+    --bs-primary-text-emphasis: #{tint-color($primary, 45%)};
+    --bs-primary-bg-subtle: #{rgba($primary, 0.18)};
+    --bs-primary-border-subtle: #{rgba($primary, 0.4)};
+    --mk-surface: #{$slate-900};
+    --mk-surface-raised: #{$slate-800};
+    --mk-sidebar-bg: #{#0d1424};
+    --mk-hover-bg: #{rgba($slate-400, 0.08)};
+    --mk-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+
+    .card,
+    .dropdown-menu,
+    .modal-content,
+    .offcanvas,
+    .toast,
+    .list-group-item {
+        --bs-card-bg: var(--mk-surface);
+        --bs-dropdown-bg: var(--mk-surface-raised);
+        --bs-dropdown-link-hover-bg: #{rgba($slate-400, 0.12)};
+        --bs-modal-bg: var(--mk-surface);
+        --bs-offcanvas-bg: var(--mk-surface);
+        --bs-toast-bg: var(--mk-surface-raised);
+        --bs-list-group-bg: var(--mk-surface);
+    }
+
+    .form-control,
+    .form-select {
+        background-color: $slate-900;
+        border-color: rgba($slate-400, 0.24);
+    }
+
+    .table {
+        --bs-table-bg: transparent;
+        --bs-table-hover-bg: var(--mk-hover-bg);
+    }
+
+    .text-bg-light {
+        color: $slate-200 !important;
+        background-color: rgba($slate-400, 0.12) !important;
+    }
+
+    .btn-light {
+        --bs-btn-bg: #{$slate-800};
+        --bs-btn-border-color: #{rgba($slate-400, 0.16)};
+        --bs-btn-color: #{$slate-200};
+        --bs-btn-hover-bg: #{$slate-700};
+        --bs-btn-hover-border-color: #{$slate-700};
+        --bs-btn-hover-color: #{$slate-50};
+    }
+}

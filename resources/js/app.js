@@ -1,1 +1,43 @@
-//
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/hind-siliguri/bengali-400.css';
+import '@fontsource/hind-siliguri/bengali-500.css';
+import '@fontsource/hind-siliguri/bengali-600.css';
+import '@fontsource/hind-siliguri/bengali-700.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import 'tom-select/dist/css/tom-select.bootstrap5.css';
+import 'flatpickr/dist/flatpickr.css';
+import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+
+import * as bootstrap from 'bootstrap';
+import Alpine from 'alpinejs';
+
+import { initTheme } from './modules/theme';
+import { initSidebar } from './modules/sidebar';
+import { initToasts, toast } from './modules/toasts';
+import { initConfirm, confirmDialog } from './modules/confirm';
+import { initForms } from './modules/forms';
+import { initDataTables } from './modules/datatable';
+import { initCommandPalette } from './modules/command-palette';
+import { initRemoteModals } from './modules/remote-modal';
+
+window.bootstrap = bootstrap;
+window.Mkodex = { toast, confirm: confirmDialog };
+
+window.Alpine = Alpine;
+Alpine.start();
+
+document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initSidebar();
+    initToasts();
+    initConfirm();
+    initForms(document);
+    initDataTables();
+    initCommandPalette();
+    initRemoteModals();
+
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+});

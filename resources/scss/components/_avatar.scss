@@ -1,0 +1,19 @@
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    font-weight: 600;
+
+    &.avatar-initials {
+        background: var(--bs-primary-bg-subtle);
+        color: var(--bs-primary-text-emphasis);
+    }
+}
+
+.avatar-xs { width: 1.5rem; height: 1.5rem; font-size: 0.6rem; }
+.avatar-sm { width: 2.1rem; height: 2.1rem; font-size: 0.75rem; }
+.avatar-md { width: 2.75rem; height: 2.75rem; font-size: 0.9rem; }
+.avatar-lg { width: 4.5rem; height: 4.5rem; font-size: 1.3rem; }

@@ -1,0 +1,116 @@
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--mk-hover-bg);
+    margin-bottom: 0;
+    vertical-align: middle;
+
+    > thead th {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--bs-secondary-color);
+        background: var(--bs-tertiary-bg);
+        border-bottom-width: 1px;
+        white-space: nowrap;
+
+        :lang(bn) & {
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 0.8rem;
+        }
+    }
+
+    > tbody > tr:last-child > td {
+        border-bottom: 0;
+    }
+
+    > :not(caption) > * > *:first-child {
+        padding-left: 1.25rem;
+    }
+
+    > :not(caption) > * > *:last-child {
+        padding-right: 1.25rem;
+    }
+}
+
+.table-card {
+    .card-body {
+        padding: 0;
+    }
+}
+
+.table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--bs-border-color);
+
+    .table-search {
+        position: relative;
+        flex: 1 1 220px;
+        max-width: 320px;
+
+        .bi {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--bs-tertiary-color);
+        }
+
+        .form-control {
+            padding-left: 2.25rem;
+        }
+    }
+
+    .table-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        .form-select,
+        .form-control {
+            width: auto;
+            min-width: 150px;
+        }
+    }
+
+    .table-actions {
+        margin-left: auto;
+        display: flex;
+        gap: 0.5rem;
+    }
+}
+
+.table-bulk-bar {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1.25rem;
+    background: var(--bs-primary-bg-subtle);
+    border-bottom: 1px solid var(--bs-primary-border-subtle);
+    font-size: 0.85rem;
+
+    &.show {
+        display: flex;
+    }
+}
+
+.table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: 0.82rem;
+    color: var(--bs-secondary-color);
+}
+
+.table-skeleton td {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}

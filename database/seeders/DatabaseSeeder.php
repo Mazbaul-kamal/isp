@@ -3,23 +3,28 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            GeoSeeder::class,
+            RolePermissionSeeder::class,
         ]);
+
+        $admin = User::query()->firstOrCreate(
+            ['email' => 'admin@mkodex.com'],
+            [
+                'name' => 'Mkodex Super Admin',
+                'phone' => '01700000000',
+                'password' => 'password',
+                'status' => User::STATUS_ACTIVE,
+                'email_verified_at' => now(),
+            ],
+        );
+
+        $admin->assignRole('Super Admin');
     }
 }

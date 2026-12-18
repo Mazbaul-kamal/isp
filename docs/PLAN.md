@@ -1,7 +1,7 @@
 # Mkodex ISP — Build Plan
 
 > এমকোডেক্স আইএসপি · ISP Billing & Network Management System for Bangladesh
-> Status: **Draft — waiting for approval** (2026-12-18)
+> Status: **Approved 2026-12-18**: Flutter for mobile, Pest, packages as listed. Phases run back-to-back.
 
 ## 1. Current state (audit)
 
@@ -105,7 +105,7 @@ Super Admin (Mkodex) · ISP Owner · Manager · Billing Officer · Collector · 
 
 Each phase ends with: migrations + seeders run, Pest tests green, `npm run build` OK, Pint clean, PHPStan 6 clean, tick here, git commit.
 
-- [ ] **Phase 1 — Foundation**: git init; install packages; remove Tailwind → Bootstrap 5.3 SCSS design system (brand #0B7A5A, Inter + Hind Siliguri, light/dark); layout (sidebar, top bar, Ctrl+K palette, language switcher); all Blade components; `<x-logo>`; Fortify auth + 2FA + login rate limit; roles & permissions UI; settings (branding, modules, SMS, billing rules); Bangla/English localization + Bangla numerals + BDT formatting; BD address seed; audit log; About page; `DECISIONS.md`.
+- [x] **Phase 1 — Foundation**: git init; install packages; remove Tailwind → Bootstrap 5.3 SCSS design system (brand #0B7A5A, Inter + Hind Siliguri, light/dark); layout (sidebar, top bar, Ctrl+K palette, language switcher); all Blade components; `<x-logo>`; Fortify auth + 2FA + login rate limit; roles & permissions UI; settings (branding, modules, SMS, billing rules); Bangla/English localization + Bangla numerals + BDT formatting; BD address seed; audit log; About page; `DECISIONS.md`.
 - [ ] **Phase 2 — Network**: `NetworkDriver` interface + MikroTik (RouterOS API), RADIUS stub driver, Fake driver; routers CRUD with test-connection; zones tree; network nodes (POP/OLT/splitter/box); packages with profile mapping; IP pools.
 - [ ] **Phase 3 — Subscribers**: profile with KYC docs (FilePond); PPPoE sync to router; new-connection workflow (request → survey → install → charge → active); package change with pro-rata; shift, suspend, terminate; Excel import; **import existing secrets from MikroTik**.
 - [ ] **Phase 4 — Billing**: scheduled daily invoice generation (per billing day or fixed date); pro-rata, discounts, extra charges, advance balance; grace period → auto disconnect; payment → instant reconnect; sync queue with retries + sync log UI; SMS bill reminders.

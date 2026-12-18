@@ -1,0 +1,34 @@
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+
+    .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+}
+
+@each $name, $color in (success: $success, warning: $warning, danger: $danger, info: $info, secondary: $slate-500, dark: $slate-800, primary: $primary) {
+    .badge-status-#{$name} {
+        background: rgba($color, 0.12);
+        color: shade-color($color, 20%);
+
+        [data-bs-theme='dark'] & {
+            background: rgba($color, 0.2);
+            color: tint-color($color, 35%);
+        }
+    }
+}
+
+[data-bs-theme='light'] .badge.text-bg-light {
+    font-weight: 500;
+    color: $slate-700 !important;
+}

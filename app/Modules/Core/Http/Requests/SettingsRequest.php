@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Modules\Core\Http\Requests;
+
+use App\Modules\Core\Services\ModuleRegistry;
+use App\Modules\Core\Sms\SmsManager;
+use App\Rules\BdPhone;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Spatie\Permission\Models\Role;
+
+class SettingsRequest extends FormRequest
+{
+    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'billing'];
+
+    public function authorize(): bool
+    {
+        return (bool) $this->user()?->can('settings.update');
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->route('group') === 'general' && $this->filled('phone')) {
+            $this->merge(['phone' => BdPhone::normalize($this->input('phone'))]);
+        }
+
+        foreach (['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins'] as $flag) {
+            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security'], true)) {
+                $this->merge([$flag => $this->boolean($flag)]);
+            }
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return match ($this->route('group')) {
+            'general' => [
+                'company_name' => ['required', 'string', 'max:120'],
+                'company_name_bn' => ['nullable', 'string', 'max:120'],
+                'tagline' => ['nullable', 'string', 'max:160'],
+                'phone' => ['nullable', new BdPhone],
+                'email' => ['nullable', 'email', 'max:120'],
+                'website' => ['nullable', 'url', 'max:160'],
+                'address' => ['nullable', 'string', 'max:500'],
+                'document_header' => ['nullable', 'string', 'max:500'],
+                'btrc_license_type' => ['nullable', 'string', 'max:60'],
+                'btrc_license_number' => ['nullable', 'string', 'max:60'],
+                'logo_light' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:1024'],
+                'logo_dark' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:1024'],
+            ],
+            'localization' => [
+                'default_locale' => ['required', Rule::in(config('app.supported_locales'))],
+                'bangla_numerals' => ['boolean'],
+                'show_english_alongside' => ['boolean'],
+                'date_format' => ['required', Rule::in(['d M Y', 'd/m/Y', 'd-m-Y', 'Y-m-d'])],
+            ],
+            'modules' => [
+                'enabled' => ['array'],
+                'enabled.*' => ['string', Rule::in(array_keys(app(ModuleRegistry::class)->toggleable()))],
+            ],
+            'security' => [
+                'require_2fa_for_admins' => ['boolean'],
+                'admin_roles' => ['array'],
+                'admin_roles.*' => ['string', Rule::in(Role::query()->pluck('name')->all())],
+            ],
+            'sms' => [
+                'driver' => ['required', Rule::in(array_keys(SmsManager::DRIVERS))],
+                'sender_id' => ['nullable', 'required_unless:driver,log', 'string', 'max:30'],
+                'api_key' => ['nullable', 'string', 'max:255'],
+                'api_url' => ['nullable', 'url', 'max:255'],
+            ],
+            'billing' => [
+                'cycle' => ['required', Rule::in(['billing_day', 'fixed_date'])],
+                'fixed_day' => ['required', 'integer', 'between:1,28'],
+                'grace_days' => ['required', 'integer', 'between:0,30'],
+                'invoice_prefix' => ['required', 'alpha_dash', 'max:10'],
+                'receipt_prefix' => ['required', 'alpha_dash', 'max:10'],
+            ],
+            default => [],
+        };
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'company_name' => __('Company name'),
+            'phone' => __('Mobile number'),
+            'sender_id' => __('Sender ID'),
+            'api_key' => __('API key'),
+            'grace_days' => __('Grace days'),
+            'fixed_day' => __('Billing date'),
+        ];
+    }
+}

@@ -1,58 +1,53 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mkodex ISP · এমকোডেক্স আইএসপি
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+ISP billing & network management system for Bangladesh, from the **Mkodex** product family (same pattern as [lms.mkodex.com](https://lms.mkodex.com)).
+Product site: `isp.mkodex.com`
 
-## About Laravel
+> বিল, লাইন আর সাপোর্ট, এক প্যানেলে
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Laravel 13 · PHP 8.3+ · MySQL 8 · Redis · Blade + Bootstrap 5.3 (SCSS) · Alpine.js · Fortify (2FA) · spatie/permission & activitylog · mPDF · maatwebsite/excel · Pest
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Local setup
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+# create the MySQL database named in .env, then:
+php artisan migrate --seed
+php artisan storage:link
+npm run build        # or: composer run dev
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Redis must be running (cache, sessions and queue). Without it, set `CACHE_STORE=database`, `SESSION_DRIVER=database` and `QUEUE_CONNECTION=database`.
 
-## Contributing
+## Logins
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Role | Login | Password |
+|------|-------|----------|
+| Super Admin (Mkodex) | `admin@mkodex.com` or `01700000000` | `password` |
 
-## Code of Conduct
+Demo logins for every role are added with the demo data (Phase 11). **Change these passwords before going live.**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Commands
 
-## Security Vulnerabilities
+| Task | Command |
+|------|---------|
+| Tests | `php artisan test --compact` |
+| Code style | `vendor/bin/pint` |
+| Static analysis | `vendor/bin/phpstan analyse` |
+| Re-seed roles after adding a module | `php artisan db:seed --class=RolePermissionSeeder` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Documents
 
-## License
+- [docs/PLAN.md](docs/PLAN.md): architecture, schema and phase checklist
+- [docs/DECISIONS.md](docs/DECISIONS.md): design decisions
+- [CHANGELOG.md](CHANGELOG.md)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+Designed & Developed by **Mkodex**

@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Modules\Core\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+use Spatie\Activitylog\Models\Activity;
+
+class DashboardController extends Controller
+{
+    public function __invoke(): View
+    {
+        Gate::authorize('dashboard.view');
+
+        $staff = User::query()->toBase()
+            ->selectRaw('count(*) as total')
+            ->selectRaw("sum(case when status = 'active' then 1 else 0 end) as active")
+            ->selectRaw('sum(case when two_factor_confirmed_at is not null then 1 else 0 end) as with_2fa')
+            ->selectRaw('sum(case when last_login_at >= ? then 1 else 0 end) as logged_in_today', [today()])
+            ->whereNull('deleted_at')
+            ->first();
+
+        return view('core.dashboard', [
+            'staff' => $staff,
+            'recentActivity' => auth()->user()?->can('audit.view')
+                ? Activity::query()->with('causer')->latest()->limit(8)->get()
+                : collect(),
+        ]);
+    }
+}
