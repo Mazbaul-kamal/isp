@@ -3,6 +3,7 @@
 namespace App\Modules\Subscribers\Services;
 
 use App\Modules\Network\Models\Package;
+use App\Modules\Subscribers\Events\SubscriberStatusChanged;
 use App\Modules\Subscribers\Models\ConnectionRequest;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Subscribers\Models\SubscriberPackageChange;
@@ -124,6 +125,7 @@ class SubscriberService
 
             $subscriber->forceFill($attributes)->save();
             $this->logStatus($subscriber, $from, $to, $reason);
+            SubscriberStatusChanged::dispatch($subscriber, $from, $to);
 
             if ($to === Subscriber::STATUS_TERMINATED) {
                 $this->network->remove($subscriber);

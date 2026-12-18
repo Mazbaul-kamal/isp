@@ -3,6 +3,10 @@
 namespace App\Modules\Subscribers\Models;
 
 use App\Models\User;
+use App\Modules\Billing\Models\Invoice;
+use App\Modules\Billing\Models\LedgerEntry;
+use App\Modules\Billing\Models\Payment;
+use App\Modules\Billing\Models\SubscriberCharge;
 use App\Modules\Core\Models\Upazila;
 use App\Modules\Network\Models\NetworkNode;
 use App\Modules\Network\Models\Package;
@@ -209,6 +213,38 @@ class Subscriber extends Model implements HasMedia
     public function shifts(): HasMany
     {
         return $this->hasMany(SubscriberShift::class)->latest('id');
+    }
+
+    /**
+     * @return HasMany<Invoice, $this>
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * @return HasMany<Payment, $this>
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * @return HasMany<LedgerEntry, $this>
+     */
+    public function ledger(): HasMany
+    {
+        return $this->hasMany(LedgerEntry::class);
+    }
+
+    /**
+     * @return HasMany<SubscriberCharge, $this>
+     */
+    public function charges(): HasMany
+    {
+        return $this->hasMany(SubscriberCharge::class);
     }
 
     /**

@@ -87,6 +87,11 @@ class SubscriberController extends Controller
             'syncLogs' => $subscriber->syncLogs()->with('router:id,name')->limit(15)->get(),
             'transitions' => SubscriberService::TRANSITIONS[$subscriber->status] ?? [],
             'connection' => ConnectionRequest::query()->where('subscriber_id', $subscriber->id)->first(),
+            'invoices' => $subscriber->invoices()->latest('period_from')->latest('id')->limit(12)->get(),
+            'payments' => $subscriber->payments()->with('collector:id,name')->latest('id')->limit(12)->get(),
+            'ledger' => $subscriber->ledger()->latest('id')->limit(30)->get(),
+            'charges' => $subscriber->charges()->whereNull('invoice_id')->latest('id')->get(),
+            'outstanding' => (float) $subscriber->invoices()->open()->sum('due'),
         ]);
     }
 

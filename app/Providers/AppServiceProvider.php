@@ -3,9 +3,11 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Modules\Billing\Listeners\BillOnActivation;
 use App\Modules\Core\Policies\UserPolicy;
 use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Core\Services\SettingsService;
+use App\Modules\Subscribers\Events\SubscriberStatusChanged;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
@@ -46,6 +48,8 @@ class AppServiceProvider extends ServiceProvider
                 activity('auth')->causedBy($event->user)->performedOn($event->user)->event('login')->log('Logged in');
             }
         });
+
+        Event::listen(SubscriberStatusChanged::class, BillOnActivation::class);
 
         Route::pattern('locale', 'bn|en');
 

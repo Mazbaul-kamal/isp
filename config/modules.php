@@ -109,4 +109,29 @@ return [
         ],
     ],
 
+    'billing' => [
+        'name' => 'Billing',
+        'toggleable' => false,
+        'permissions' => [
+            'billing.view' => 'View invoices and subscriber ledgers',
+            'billing.generate' => 'Generate invoices and run billing',
+            'billing.void' => 'Cancel invoices',
+            'billing.charges' => 'Add one-off charges',
+            'payments.view' => 'View payments',
+            'payments.collect' => 'Receive payments',
+            'payments.void' => 'Cancel payments',
+        ],
+        'navigation' => [
+            [
+                'group' => 'Billing',
+                'order' => 20,
+                'items' => [
+                    ['label' => 'Invoices', 'route' => 'invoices.index', 'active' => 'invoices.*', 'icon' => 'receipt', 'permission' => 'billing.view'],
+                    ['label' => 'Payments', 'route' => 'payments.index', 'active' => 'payments.*', 'icon' => 'cash-coin', 'permission' => 'payments.view'],
+                    ['label' => 'Billing Runs', 'route' => 'billing-runs.index', 'active' => 'billing-runs.*', 'icon' => 'calendar-check', 'permission' => 'billing.generate'],
+                ],
+            ],
+        ],
+    ],
+
 ];

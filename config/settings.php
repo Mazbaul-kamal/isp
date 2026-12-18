@@ -49,7 +49,7 @@ return [
     'network.demo_mode' => false,
     'network.api_timeout' => 5,
 
-    // Billing rules (used from Phase 4)
+    // Subscribers and billing rules
     'subscribers.code_prefix' => 'C',
     'subscribers.connection_charge' => 1000,
     'subscribers.shift_charge' => 300,
@@ -59,6 +59,17 @@ return [
     'billing.grace_days' => 3,
     'billing.invoice_prefix' => 'INV',
     'billing.receipt_prefix' => 'RCP',
+    'billing.auto_disconnect' => true,
+    'billing.reconnection_fee' => 0,
+    'billing.reminder_days' => 1,
+    'billing.sms_invoice' => true,
+    'billing.sms_payment' => true,
+    'billing.sms_reminder' => true,
+    'billing.sms_disconnect' => true,
+    'billing.sms_invoice_template' => 'প্রিয় {name}, {month} মাসের ইন্টারনেট বিল {amount}। শেষ তারিখ {due_date}। গ্রাহক আইডি {code}। - {company}',
+    'billing.sms_payment_template' => 'প্রিয় {name}, আপনার {amount} পেমেন্ট গ্রহণ করা হয়েছে। রসিদ নং {receipt}। বকেয়া {due}। ধন্যবাদ - {company}',
+    'billing.sms_reminder_template' => 'প্রিয় {name}, আপনার ইন্টারনেট বিল {amount} বকেয়া, শেষ তারিখ {due_date}। সংযোগ চালু রাখতে বিল পরিশোধ করুন। - {company}',
+    'billing.sms_disconnect_template' => 'প্রিয় {name}, বিল বকেয়া থাকায় আপনার ইন্টারনেট সংযোগ বন্ধ করা হয়েছে। বকেয়া {amount}। পরিশোধ করলেই চালু হবে। - {company}',
 
     /*
     | Keys stored encrypted in the database.

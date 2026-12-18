@@ -61,6 +61,7 @@ function setup(wrapper) {
         pageLength: Number(wrapper.dataset.pageLength || 25),
         lengthMenu: [10, 25, 50, 100],
         searching: true,
+        search: { search: wrapper.querySelector('[data-dt-search]')?.value || '' },
         autoWidth: false,
         layout: {
             topStart: null,

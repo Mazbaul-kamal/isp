@@ -87,8 +87,23 @@
         line-height: 1.2;
     }
 
-    &.stat-card-compact .stat-value {
-        font-size: 1.15rem;
+    // Narrow cards (e.g. four across a profile column): icon above the text so values get the full width.
+    &.stat-card-compact {
+        .card-body {
+            flex-direction: column;
+            gap: 0.625rem !important;
+        }
+
+        .stat-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            font-size: 1.05rem;
+            border-radius: 0.625rem;
+        }
+
+        .stat-value {
+            font-size: 1.15rem;
+        }
     }
 
     .stat-trend {

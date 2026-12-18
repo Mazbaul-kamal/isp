@@ -2,6 +2,21 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.4.0] - 2026-12-19
+
+### Added
+- Billing: monthly invoices created every night (`php artisan billing:run`, 00:30) on each subscriber's billing day, or on one date for everyone with a pro-rata first month.
+- Invoices collect the package price, package-change pro-rata, shifting charges, unpaid connection charges and one-off charges (ONU, cable, reconnection), minus the monthly discount.
+- The first bill is created as soon as a connection is activated.
+- Receive payment (cash, bKash, Nagad, Rocket, bank) from the subscriber profile or the invoice. Payments go to the oldest bill first and the rest stays as advance. Wallet transaction IDs can be used only once.
+- Overdue lines are disconnected automatically after the grace days, and turned back on the moment the bill is paid (optional reconnection fee).
+- Bill, payment, reminder and disconnection SMS with editable Bangla templates.
+- Invoice list with month, status, zone and due-date filters and this month's billed, collected and due totals. Invoice page and A4 invoice PDF.
+- Payment list with today's and this month's totals by method.
+- Billing tab on the subscriber profile: bills, payments, pending charges and account statement.
+- Cancel an invoice or a payment with a reason. Billing Runs page with a "Run billing now" button.
+- Settings → Billing: automatic disconnection, reconnection fee, reminder days and SMS templates.
+
 ## [0.3.0] - 2026-12-19
 
 ### Added

@@ -36,6 +36,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $installation_note
  * @property string $connection_charge
  * @property string $charge_paid
+ * @property Carbon|null $charge_billed_at
  * @property string|null $notes
  * @property string|null $cancel_reason
  * @property Carbon|null $completed_at
@@ -71,6 +72,7 @@ class ConnectionRequest extends Model
             'feasible' => 'boolean',
             'scheduled_at' => 'datetime',
             'completed_at' => 'datetime',
+            'charge_billed_at' => 'datetime',
             'connection_charge' => 'decimal:2',
             'charge_paid' => 'decimal:2',
         ];

@@ -23,7 +23,7 @@
     <div class="table-toolbar">
         <div class="table-search">
             <i class="bi bi-search"></i>
-            <input type="search" class="form-control" placeholder="{{ __('Search…') }}" aria-label="{{ __('Search') }}" data-dt-search>
+            <input type="search" class="form-control" placeholder="{{ __('Search…') }}" aria-label="{{ __('Search') }}" value="{{ request('q') }}" data-dt-search>
         </div>
 
         @if ($filters)

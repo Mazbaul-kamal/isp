@@ -26,7 +26,7 @@ it('runs a new connection from request to active subscriber', function () {
         'name' => 'Selina Begum', 'phone' => '01812345678', 'address' => 'Ward 3', 'zone_id' => $zone->id, 'package_id' => $package->id, 'source' => 'phone', 'connection_charge' => '১০০০',
     ])->assertRedirect();
     $request = ConnectionRequest::query()->sole();
-    expect($request->number)->toBe('NC00001')->and((float) $request->connection_charge)->toBe(1000.0);
+    expect($request->number)->toBe('NC'.str_pad((string) $request->id, 5, '0', STR_PAD_LEFT))->and((float) $request->connection_charge)->toBe(1000.0);
 
     $this->actingAs($support)->post(route('connections.step', [$request, 'install']))->assertSessionHas('error');
 
@@ -102,7 +102,7 @@ it('imports existing PPPoE secrets from a MikroTik router', function () {
     $router = Router::factory()->create();
     $package = Package::factory()->create(['router_profile' => '10Mbps', 'validity_days' => 30]);
     $fallback = Package::factory()->create(['router_profile' => 'other']);
-    Subscriber::factory()->create(['router_id' => $router->id, 'pppoe_username' => 'existing']);
+    Subscriber::factory()->create(['router_id' => $router->id, 'package_id' => $package->id, 'pppoe_username' => 'existing']);
 
     (new FakeDriver('router-'.$router->id))->seed([
         new NetworkAccount('existing', 'x', '10Mbps'),

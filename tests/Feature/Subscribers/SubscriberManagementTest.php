@@ -72,7 +72,7 @@ it('adds a subscriber with KYC files and activates the PPPoE account on the rout
         ->and($subscriber->phone)->toBe('01711000001')
         ->and($subscriber->pppoe_username)->toBe('rahim')
         ->and($subscriber->status)->toBe(Subscriber::STATUS_ACTIVE)
-        ->and($subscriber->expires_at->toDateString())->toBe(today()->addDays(30)->toDateString())
+        ->and($subscriber->expires_at->toDateString())->toBe($subscriber->invoices()->sole()->period_to->toDateString())
         ->and($subscriber->billing_day)->toBe(min(28, today()->day))
         ->and($subscriber->sync_status)->toBe('synced')
         ->and($subscriber->getMedia('photo'))->toHaveCount(1)

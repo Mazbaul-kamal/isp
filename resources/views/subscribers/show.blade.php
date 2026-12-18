@@ -10,6 +10,7 @@
         Subscriber::STATUS_SUSPENDED => ['Suspend', 'pause-circle', ''],
         Subscriber::STATUS_TERMINATED => ['Terminate', 'x-octagon', 'text-danger'],
     ];
+    $tab = request('tab') === 'billing' && $user->can('billing.view') ? 'billing' : 'connection';
     $canDelete = $user->can('subscribers.delete') && in_array($subscriber->status, [Subscriber::STATUS_PENDING, Subscriber::STATUS_TERMINATED], true);
 @endphp
 @section('title', $subscriber->name)
@@ -19,6 +20,9 @@
         <x-slot:actions>
             @can('subscribers.update')
                 <a href="{{ route('subscribers.edit', $subscriber) }}" class="btn btn-white"><i class="bi bi-pencil"></i> {{ __('Edit') }}</a>
+            @endcan
+            @can('payments.collect')
+                <button type="button" class="btn btn-success" data-remote-offcanvas="{{ route('payments.create', $subscriber) }}"><i class="bi bi-cash-coin"></i> {{ __('Receive payment') }}</button>
             @endcan
             <div class="dropdown">
                 <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-lightning-charge"></i> {{ __('Actions') }}</button>
@@ -38,6 +42,21 @@
                             <li><button type="button" class="dropdown-item" data-remote-offcanvas="{{ route('subscribers.shift.form', $subscriber) }}"><i class="bi bi-house-gear"></i> {{ __('Shift address') }}</button></li>
                         @endcan
                     @endif
+                    @canany(['billing.generate', 'billing.charges'])
+                        <li><hr class="dropdown-divider"></li>
+                        @can('billing.charges')
+                            <li><button type="button" class="dropdown-item" data-remote-offcanvas="{{ route('charges.create', $subscriber) }}"><i class="bi bi-plus-circle"></i> {{ __('Add charge') }}</button></li>
+                        @endcan
+                        @can('billing.generate')
+                            @if ($subscriber->status === Subscriber::STATUS_ACTIVE)
+                                <li>
+                                    <form method="POST" action="{{ route('invoices.generate', $subscriber) }}">@csrf
+                                        <button type="submit" class="dropdown-item"><i class="bi bi-receipt"></i> {{ __('Generate bill') }}</button>
+                                    </form>
+                                </li>
+                            @endif
+                        @endcan
+                    @endcanany
                     @can('subscribers.sync')
                         @if ($subscriber->hasNetworkAccount())
                             <li><hr class="dropdown-divider"></li>
@@ -142,8 +161,13 @@
                         :hint="$subscriber->expires_at ? Format::ago($subscriber->expires_at) : null" />
                 </div>
                 <div class="col-6 col-lg-3">
-                    <x-stat-card class="stat-card-compact" :label="__('Billing day')" :value="$subscriber->billing_day ? Format::number($subscriber->billing_day) : '—'" icon="receipt" tone="warning"
-                        :hint="(float) $subscriber->monthly_discount > 0 ? __('Discount :amount', ['amount' => Format::money($subscriber->monthly_discount)]) : null" />
+                    @if ($outstanding > 0)
+                        <x-stat-card class="stat-card-compact" :label="__('Due')" :value="Format::money($outstanding)" icon="receipt" tone="danger"
+                            :hint="$subscriber->billing_day ? __('Billing day :day', ['day' => Format::number($subscriber->billing_day)]) : null" />
+                    @else
+                        <x-stat-card class="stat-card-compact" :label="(float) $subscriber->balance > 0 ? __('Advance') : __('Due')" :value="Format::money(max(0, (float) $subscriber->balance))" icon="receipt" tone="success"
+                            :hint="$subscriber->billing_day ? __('Billing day :day', ['day' => Format::number($subscriber->billing_day)]) : null" />
+                    @endif
                 </div>
                 <div class="col-6 col-lg-3">
                     <x-stat-card class="stat-card-compact" :label="__('Router sync')" :value="match ($subscriber->sync_status) { 'synced' => __('Synced'), 'failed' => __('Failed'), 'pending' => __('Pending'), default => '—' }"
@@ -155,7 +179,10 @@
             <x-card flush>
                 <x-slot:header>
                     <ul class="nav nav-tabs card-header-tabs" role="tablist">
-                        <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-connection" type="button" role="tab">{{ __('Connection') }}</button></li>
+                        <li class="nav-item" role="presentation"><button @class(['nav-link', 'active' => $tab === 'connection']) data-bs-toggle="tab" data-bs-target="#tab-connection" type="button" role="tab">{{ __('Connection') }}</button></li>
+                        @can('billing.view')
+                            <li class="nav-item" role="presentation"><button @class(['nav-link', 'active' => $tab === 'billing']) data-bs-toggle="tab" data-bs-target="#tab-billing" type="button" role="tab">{{ __('Billing') }}</button></li>
+                        @endcan
                         @can('subscribers.kyc')
                             <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-documents" type="button" role="tab">{{ __('Documents') }} <span class="badge text-bg-light">{{ Format::number($subscriber->media->count()) }}</span></button></li>
                         @endcan
@@ -165,7 +192,7 @@
                 </x-slot:header>
 
                 <div class="tab-content card-body">
-                    <div class="tab-pane fade show active" id="tab-connection" role="tabpanel">
+                    <div @class(['tab-pane fade', 'show active' => $tab === 'connection']) id="tab-connection" role="tabpanel">
                         <dl class="row small mb-0 detail-list">
                             <dt class="col-sm-4">{{ __('Connection type') }}</dt><dd class="col-sm-8">{{ __(App\Modules\Network\Models\Package::TYPES[$subscriber->connection_type] ?? $subscriber->connection_type) }}</dd>
                             <dt class="col-sm-4">{{ __('Router') }}</dt>
@@ -195,6 +222,12 @@
                             @endif
                         </dl>
                     </div>
+
+                    @can('billing.view')
+                        <div @class(['tab-pane fade', 'show active' => $tab === 'billing']) id="tab-billing" role="tabpanel">
+                            @include('billing.partials.subscriber-tab')
+                        </div>
+                    @endcan
 
                     @can('subscribers.kyc')
                         <div class="tab-pane fade" id="tab-documents" role="tabpanel">

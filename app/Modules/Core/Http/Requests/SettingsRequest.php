@@ -24,8 +24,10 @@ class SettingsRequest extends FormRequest
             $this->merge(['phone' => BdPhone::normalize($this->input('phone'))]);
         }
 
-        foreach (['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode'] as $flag) {
-            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network'], true)) {
+        $flags = ['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode', 'auto_disconnect', 'sms_invoice', 'sms_payment', 'sms_reminder', 'sms_disconnect'];
+
+        foreach ($flags as $flag) {
+            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network', 'billing'], true)) {
                 $this->merge([$flag => $this->boolean($flag)]);
             }
         }
@@ -78,6 +80,17 @@ class SettingsRequest extends FormRequest
                 'grace_days' => ['required', 'integer', 'between:0,30'],
                 'invoice_prefix' => ['required', 'alpha_dash', 'max:10'],
                 'receipt_prefix' => ['required', 'alpha_dash', 'max:10'],
+                'auto_disconnect' => ['boolean'],
+                'reconnection_fee' => ['required', 'numeric', 'min:0', 'max:99999'],
+                'reminder_days' => ['required', 'integer', 'between:0,15'],
+                'sms_invoice' => ['boolean'],
+                'sms_payment' => ['boolean'],
+                'sms_reminder' => ['boolean'],
+                'sms_disconnect' => ['boolean'],
+                'sms_invoice_template' => ['required', 'string', 'max:480'],
+                'sms_payment_template' => ['required', 'string', 'max:480'],
+                'sms_reminder_template' => ['required', 'string', 'max:480'],
+                'sms_disconnect_template' => ['required', 'string', 'max:480'],
             ],
             'subscribers' => [
                 'code_prefix' => ['required', 'alpha_dash', 'max:8'],
@@ -108,6 +121,12 @@ class SettingsRequest extends FormRequest
             'code_prefix' => __('Subscriber ID prefix'),
             'connection_charge' => __('Default connection charge'),
             'shift_charge' => __('Default shifting charge'),
+            'reconnection_fee' => __('Reconnection fee'),
+            'reminder_days' => __('Reminder days before due date'),
+            'sms_invoice_template' => __('New bill SMS'),
+            'sms_payment_template' => __('Payment received SMS'),
+            'sms_reminder_template' => __('Due reminder SMS'),
+            'sms_disconnect_template' => __('Disconnection SMS'),
         ];
     }
 }
