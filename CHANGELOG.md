@@ -2,6 +2,19 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.9.0] - 2026-12-19
+
+### Added
+- Self-care portal for customers at `/portal` (installable PWA, Bangla first): sign in with a 6-digit SMS code using the mobile number, customer ID or PPPoE username. The code expires in 5 minutes and allows 5 tries. Sending is rate-limited per number and per IP, and unknown numbers get the same answer as known ones.
+- Customers with several lines on one number choose the line after signing in. Terminated lines cannot sign in.
+- Portal home: package, speed, expiry, amount due, open bills, payments waiting for verification, outage notices for the customer's area and open complaints.
+- Bills and payments: bill list and detail, PDF download, payment history.
+- Pay with bKash, Nagad or Rocket: the portal shows the ISP's wallet numbers (Settings → Self-care portal), and the customer submits the transaction ID and sender number. The payment waits in the office verification queue, and verifiers are notified.
+- Complaints: open a complaint (up to 3 open at a time), see its progress and reply. Staff-only notes are not shown to the customer, and the assignee is notified of a customer reply.
+- Package change requests with a prorata quote. Staff approve or reject them on Customers → Package requests, and the customer gets an SMS. Reseller customers cannot request changes from the portal.
+- Settings → Self-care portal: wallet numbers, payment note, package requests on/off, the OTP SMS template and the package request SMS templates.
+- The portal can be switched off in Settings → Modules.
+
 ## [0.8.0] - 2026-12-19
 
 ### Added

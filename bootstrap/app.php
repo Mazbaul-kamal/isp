@@ -4,6 +4,7 @@ use App\Modules\Core\Http\Middleware\EnsureModuleEnabled;
 use App\Modules\Core\Http\Middleware\EnsureUserIsActive;
 use App\Modules\Core\Http\Middleware\RequireTwoFactorForAdmins;
 use App\Modules\Core\Http\Middleware\SetLocale;
+use App\Modules\Portal\Http\Middleware\EnsurePortalSubscriber;
 use App\Modules\Resellers\Http\Middleware\EnsureReseller;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -32,9 +33,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'reseller' => EnsureReseller::class,
+            'portal.subscriber' => EnsurePortalSubscriber::class,
         ]);
 
-        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('portal', 'portal/*') ? route('portal.login') : route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

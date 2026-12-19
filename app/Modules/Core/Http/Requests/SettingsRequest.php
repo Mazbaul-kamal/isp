@@ -11,7 +11,7 @@ use Spatie\Permission\Models\Role;
 
 class SettingsRequest extends FormRequest
 {
-    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'subscribers', 'billing', 'support', 'network'];
+    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'subscribers', 'billing', 'support', 'portal', 'network'];
 
     public function authorize(): bool
     {
@@ -20,14 +20,20 @@ class SettingsRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        if ($this->route('group') === 'portal') {
+            foreach (['bkash_number', 'nagad_number', 'rocket_number'] as $wallet) {
+                $this->merge([$wallet => BdPhone::normalize($this->input($wallet)) ?? '']);
+            }
+        }
+
         if ($this->route('group') === 'general' && $this->filled('phone')) {
             $this->merge(['phone' => BdPhone::normalize($this->input('phone'))]);
         }
 
-        $flags = ['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode', 'auto_disconnect', 'sms_invoice', 'sms_payment', 'sms_reminder', 'sms_disconnect', 'sms_created', 'sms_assigned', 'sms_resolved'];
+        $flags = ['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode', 'auto_disconnect', 'sms_invoice', 'sms_payment', 'sms_reminder', 'sms_disconnect', 'sms_created', 'sms_assigned', 'sms_resolved', 'package_requests', 'sms_package_approved', 'sms_package_rejected'];
 
         foreach ($flags as $flag) {
-            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network', 'billing', 'support'], true)) {
+            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network', 'billing', 'support', 'portal'], true)) {
                 $this->merge([$flag => $this->boolean($flag)]);
             }
         }
@@ -102,6 +108,18 @@ class SettingsRequest extends FormRequest
                 'sms_outage_start_template' => ['required', 'string', 'max:480'],
                 'sms_outage_end_template' => ['required', 'string', 'max:480'],
             ],
+            'portal' => [
+                'bkash_number' => ['nullable', new BdPhone],
+                'nagad_number' => ['nullable', new BdPhone],
+                'rocket_number' => ['nullable', 'string', 'regex:/^01[3-9]\d{8}\d?$/'],
+                'payment_note' => ['nullable', 'string', 'max:300'],
+                'package_requests' => ['boolean'],
+                'otp_template' => ['required', 'string', 'max:300', 'regex:/\{code\}/'],
+                'sms_package_approved' => ['boolean'],
+                'sms_package_rejected' => ['boolean'],
+                'sms_package_approved_template' => ['required', 'string', 'max:480'],
+                'sms_package_rejected_template' => ['required', 'string', 'max:480'],
+            ],
             'subscribers' => [
                 'code_prefix' => ['required', 'alpha_dash', 'max:8'],
                 'connection_charge' => ['required', 'numeric', 'min:0', 'max:999999'],
@@ -113,6 +131,14 @@ class SettingsRequest extends FormRequest
             ],
             default => [],
         };
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return ['otp_template.regex' => __('The sign-in SMS must contain {code}.')];
     }
 
     /**
@@ -142,6 +168,12 @@ class SettingsRequest extends FormRequest
             'sms_resolved_template' => __('Ticket resolved SMS'),
             'sms_outage_start_template' => __('Outage notice SMS'),
             'sms_outage_end_template' => __('Service restored SMS'),
+            'bkash_number' => __('bKash number'),
+            'nagad_number' => __('Nagad number'),
+            'rocket_number' => __('Rocket number'),
+            'otp_template' => __('Sign-in code SMS'),
+            'sms_package_approved_template' => __('Package approved SMS'),
+            'sms_package_rejected_template' => __('Package rejected SMS'),
         ];
     }
 }

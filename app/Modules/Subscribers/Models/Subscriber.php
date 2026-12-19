@@ -15,6 +15,8 @@ use App\Modules\Network\Models\Zone;
 use App\Modules\Resellers\Models\Reseller;
 use App\Modules\Support\Models\Ticket;
 use Database\Factories\SubscriberFactory;
+use Illuminate\Auth\Authenticatable;
+use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -67,6 +69,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property int|null $reseller_id
  * @property string|null $sync_status
  * @property Carbon|null $synced_at
+ * @property Carbon|null $portal_login_at
  * @property string|null $notes
  * @property int|null $created_by
  * @property Carbon|null $created_at
@@ -81,12 +84,12 @@ use Spatie\MediaLibrary\InteractsWithMedia;
     'router_id', 'package_id', 'connection_type', 'pppoe_username', 'pppoe_password', 'static_ip',
     'connection_date', 'billing_day', 'expires_at', 'monthly_discount', 'notes', 'reseller_id',
 ])]
-#[Hidden(['pppoe_password'])]
+#[Hidden(['pppoe_password', 'remember_token'])]
 #[UseFactory(SubscriberFactory::class)]
-class Subscriber extends Model implements HasMedia
+class Subscriber extends Model implements AuthenticatableContract, HasMedia
 {
     /** @use HasFactory<SubscriberFactory> */
-    use HasFactory, InteractsWithMedia, LogsActivity, SoftDeletes;
+    use Authenticatable, HasFactory, InteractsWithMedia, LogsActivity, SoftDeletes;
 
     public const STATUS_PENDING = 'pending';
 
@@ -120,6 +123,7 @@ class Subscriber extends Model implements HasMedia
             'expires_at' => 'date',
             'suspended_until' => 'date',
             'synced_at' => 'datetime',
+            'portal_login_at' => 'datetime',
             'balance' => 'decimal:2',
             'monthly_discount' => 'decimal:2',
             'billing_day' => 'integer',

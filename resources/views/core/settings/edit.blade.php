@@ -9,6 +9,7 @@
         'subscribers' => ['Subscribers', 'people'],
         'billing' => ['Billing Rules', 'receipt'],
         'support' => ['Support', 'headset'],
+        'portal' => ['Self-care portal', 'phone'],
         'network' => ['Network', 'router'],
     ];
     $canUpdate = auth()->user()->can('settings.update');

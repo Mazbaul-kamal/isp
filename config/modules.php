@@ -232,6 +232,21 @@ return [
         ],
     ],
 
+    'portal' => [
+        'name' => 'Self-care portal',
+        'toggleable' => true,
+        'permissions' => [],
+        'navigation' => [
+            [
+                'group' => 'Customers',
+                'order' => 10,
+                'items' => [
+                    ['label' => 'Package requests', 'route' => 'package-requests.index', 'active' => 'package-requests.*', 'icon' => 'arrow-up-circle', 'permission' => 'subscribers.package'],
+                ],
+            ],
+        ],
+    ],
+
     'technician' => [
         'name' => 'Technician app',
         'toggleable' => true,

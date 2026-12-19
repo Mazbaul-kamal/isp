@@ -15,6 +15,7 @@ use App\Modules\Subscribers\Events\SubscriberStatusChanged;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +53,10 @@ class AppServiceProvider extends ServiceProvider
                 activity('auth')->causedBy($event->user)->performedOn($event->user)->event('login')->log('Logged in');
             }
         });
+
+        // "nobody" guard: portal pages switch the default guard to it, so services that record
+        // auth()->id() as the acting staff member store null when a customer acts.
+        Auth::viaRequest('nobody', fn (): null => null);
 
         Event::listen(SubscriberStatusChanged::class, BillOnActivation::class);
         Event::listen(InvoiceGenerated::class, [ResellerBillingListener::class, 'invoiceGenerated']);

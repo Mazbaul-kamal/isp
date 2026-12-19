@@ -9,6 +9,7 @@
             [$icon, $tone] = match (true) {
                 $update->type === 'created' => ['plus-circle', ''],
                 $update->type === 'assign' => ['person-check', ''],
+                $update->type === 'customer' => ['person', 'timeline-icon-info'],
                 $update->status_to === Ticket::STATUS_RESOLVED, $update->status_to === Ticket::STATUS_CLOSED => ['check2-circle', 'timeline-icon-success'],
                 $update->type === 'status' => ['arrow-left-right', 'timeline-icon-warning'],
                 default => ['chat-left-text', ''],
@@ -17,6 +18,7 @@
                 'created' => __('Ticket opened'),
                 'assign' => $update->assignee ? __('Assigned to :name', ['name' => $update->assignee->name]) : __('Moved back to the queue'),
                 'status' => __('Status: :from → :to', ['from' => __(Ticket::STATUSES[$update->status_from] ?? (string) $update->status_from), 'to' => __(Ticket::STATUSES[$update->status_to] ?? (string) $update->status_to)]),
+                'customer' => __('Customer wrote'),
                 default => __('Note'),
             };
         @endphp

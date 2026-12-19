@@ -8,6 +8,7 @@ use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Support\Models\Ticket;
 use App\Modules\Support\Models\TicketCategory;
 use App\Modules\Support\Models\TicketUpdate;
+use App\Modules\Support\Notifications\CustomerReplied;
 use App\Modules\Support\Notifications\TicketAssigned;
 use App\Modules\Support\Notifications\TicketOverdue;
 use Illuminate\Http\UploadedFile;
@@ -253,6 +254,21 @@ class TicketService
         }
 
         return User::permission('tickets.assign')->where('status', User::STATUS_ACTIVE)->whereNull('reseller_id')->get();
+    }
+
+    /**
+     * A message from the customer (self-care portal). The assignee gets a bell notification.
+     */
+    public function customerReply(Ticket $ticket, string $note): TicketUpdate
+    {
+        $update = $this->log($ticket, null, 'customer', $note, null, null);
+        $ticket->loadMissing('assignee');
+
+        if ($ticket->assignee) {
+            $ticket->assignee->notify(new CustomerReplied($ticket, $this->urlFor($ticket->assignee, $ticket)));
+        }
+
+        return $update;
     }
 
     private function log(Ticket $ticket, ?User $by, string $type, ?string $note, ?string $from, ?string $to, ?int $assignee = null): TicketUpdate

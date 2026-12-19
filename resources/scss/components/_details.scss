@@ -155,6 +155,11 @@
     color: var(--bs-warning-text-emphasis);
 }
 
+.timeline-icon-info {
+    background: var(--bs-info-bg-subtle);
+    color: var(--bs-info-text-emphasis);
+}
+
 .text-prewrap {
     white-space: pre-line;
 }

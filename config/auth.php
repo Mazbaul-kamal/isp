@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Modules\Subscribers\Models\Subscriber;
 
 return [
 
@@ -42,6 +43,17 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Self-care portal: subscribers sign in with a one-time SMS code (no password).
+        'subscriber' => [
+            'driver' => 'session',
+            'provider' => 'subscribers',
+        ],
+
+        // Always signed out; the default guard on portal pages (see EnsurePortalSubscriber).
+        'nobody' => [
+            'driver' => 'nobody',
+        ],
     ],
 
     /*
@@ -65,6 +77,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'subscribers' => [
+            'driver' => 'eloquent',
+            'model' => Subscriber::class,
         ],
 
         // 'users' => [
