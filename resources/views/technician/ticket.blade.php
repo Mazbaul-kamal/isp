@@ -49,6 +49,10 @@
         </div>
     </div>
 
+    @if ($subscriber && $ticket->isActive() && auth()->user()->can('inventory.use') && app(\App\Modules\Core\Services\ModuleRegistry::class)->isEnabled('inventory'))
+        <a href="{{ route('technician.stock.use', ['subscriber' => $subscriber->id, 'ticket' => $ticket->id]) }}" class="btn btn-white w-100 mb-3"><i class="bi bi-box-seam"></i> {{ __('Record equipment used') }}</a>
+    @endif
+
     @if ($ticket->status !== Ticket::STATUS_CLOSED)
         <form method="POST" action="{{ route('technician.progress', $ticket) }}" enctype="multipart/form-data" class="card mb-3" novalidate>
             @csrf

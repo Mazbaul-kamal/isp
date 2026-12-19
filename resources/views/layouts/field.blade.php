@@ -25,6 +25,9 @@
             ],
         ],
     ];
+    if ($fieldApp === 'technician' && $user?->can('inventory.use') && app(\App\Modules\Core\Services\ModuleRegistry::class)->isEnabled('inventory')) {
+        array_splice($apps['technician']['tabs'], 3, 0, [['technician.stock', 'box-seam', __('My stock'), ['technician.stock.use']]]);
+    }
     $app = $apps[$fieldApp];
 @endphp
 <!DOCTYPE html>

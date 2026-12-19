@@ -5,6 +5,9 @@ namespace App\Modules\Subscribers\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Models\Upazila;
 use App\Modules\Core\Services\ModuleRegistry;
+use App\Modules\Inventory\Models\InventoryItem;
+use App\Modules\Inventory\Models\InventorySerial;
+use App\Modules\Inventory\Models\StockMovement;
 use App\Modules\Network\Models\NetworkNode;
 use App\Modules\Network\Models\Package;
 use App\Modules\Network\Models\Router;
@@ -17,6 +20,7 @@ use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Subscribers\Services\SubscriberNetworkService;
 use App\Modules\Subscribers\Services\SubscriberService;
 use App\Support\Format;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -99,7 +103,33 @@ class SubscriberController extends Controller
             'tickets' => app(ModuleRegistry::class)->isEnabled('support')
                 ? $subscriber->tickets()->with(['category:id,name,name_bn', 'assignee:id,name'])->latest('id')->limit(15)->get()
                 : collect(),
+            ...$this->equipment($subscriber),
         ]);
+    }
+
+    /**
+     * Serial devices fitted at this subscriber and net quantities of other material (cable, connectors).
+     *
+     * @return array{showEquipment: bool, equipment: Collection<int, InventorySerial>, materials: \Illuminate\Support\Collection<int, array{item: InventoryItem, qty: int}>}
+     */
+    private function equipment(Subscriber $subscriber): array
+    {
+        if (! app(ModuleRegistry::class)->isEnabled('inventory')) {
+            return ['showEquipment' => false, 'equipment' => new Collection, 'materials' => collect()];
+        }
+
+        $signed = "SUM(CASE WHEN type = 'return' THEN -qty ELSE qty END)";
+        $totals = StockMovement::query()->where('subscriber_id', $subscriber->id)->whereNull('serial_id')
+            ->whereIn('type', [StockMovement::TYPE_ISSUE, StockMovement::TYPE_INSTALL, StockMovement::TYPE_RETURN])
+            ->groupBy('item_id')->selectRaw("item_id, {$signed} as net")->pluck('net', 'item_id');
+        $items = InventoryItem::query()->withTrashed()->whereIn('id', $totals->keys())->get()->keyBy('id');
+
+        return [
+            'showEquipment' => true,
+            'equipment' => InventorySerial::query()->where('subscriber_id', $subscriber->id)->where('status', InventorySerial::STATUS_INSTALLED)->with('item')->get(),
+            'materials' => $totals->filter(fn ($net, $id): bool => (int) $net > 0 && $items->has($id))
+                ->map(fn ($net, $id): array => ['item' => $items[$id], 'qty' => (int) $net])->values(),
+        ];
     }
 
     /**

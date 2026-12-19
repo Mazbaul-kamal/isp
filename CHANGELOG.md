@@ -2,6 +2,18 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.8.0] - 2026-12-19
+
+### Added
+- Inventory module: items by category (ONU, router, fiber cable, splitter, connector, other), unit (pieces or metres), unit cost, SKU and a low-stock alert level.
+- Serial tracking for ONUs and routers: stock in by pasting one serial per line (optionally with a MAC), and every unit shows where it is now: in the store, with a technician, installed at a subscriber, faulty or written off.
+- Stock in (purchase or opening stock, with a reference), stock out (damaged, lost, sold, returned to vendor or count adjustment, with a required note), issue to a technician or straight to a subscriber, and return from a technician or subscriber. A returned unit can be marked faulty and later repaired.
+- Stock ledger of every movement, with the store quantity after each line; search by serial, MAC, reference or note; filter by type, item, technician and date; export.
+- Serial number lookup, a "technician stock" page, and item pages with store, technician, customer and faulty counts.
+- Technician app: "My stock" tab and "Use on site" to record the ONU, cable or connectors fitted at a customer, also from a ticket.
+- Equipment tab on the subscriber profile (installed devices and net material used).
+- New permissions: `inventory.view`, `inventory.manage`, `inventory.stock`, `inventory.issue`, `inventory.use`. Technicians get `inventory.use`. On an existing install run `php artisan db:seed --class=RolePermissionSeeder`.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

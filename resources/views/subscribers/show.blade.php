@@ -14,6 +14,7 @@
     $tab = match (true) {
         request('tab') === 'billing' && $user->can('billing.view') => 'billing',
         request('tab') === 'tickets' && $showTickets => 'tickets',
+        request('tab') === 'equipment' && $showEquipment => 'equipment',
         default => 'connection',
     };
     $canDelete = $user->can('subscribers.delete') && in_array($subscriber->status, [Subscriber::STATUS_PENDING, Subscriber::STATUS_TERMINATED], true);
@@ -195,6 +196,9 @@
                         @if ($showTickets)
                             <li class="nav-item" role="presentation"><button @class(['nav-link', 'active' => $tab === 'tickets']) data-bs-toggle="tab" data-bs-target="#tab-tickets" type="button" role="tab">{{ __('Tickets') }}</button></li>
                         @endif
+                        @if ($showEquipment)
+                            <li class="nav-item" role="presentation"><button @class(['nav-link', 'active' => $tab === 'equipment']) data-bs-toggle="tab" data-bs-target="#tab-equipment" type="button" role="tab">{{ __('Equipment') }}</button></li>
+                        @endif
                         @can('subscribers.kyc')
                             <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-documents" type="button" role="tab">{{ __('Documents') }} <span class="badge text-bg-light">{{ Format::number($subscriber->media->count()) }}</span></button></li>
                         @endcan
@@ -244,6 +248,11 @@
                     @if ($showTickets)
                         <div @class(['tab-pane fade', 'show active' => $tab === 'tickets']) id="tab-tickets" role="tabpanel">
                             @include('support.partials.subscriber-tab')
+                        </div>
+                    @endif
+                    @if ($showEquipment)
+                        <div @class(['tab-pane fade', 'show active' => $tab === 'equipment']) id="tab-equipment" role="tabpanel">
+                            @include('inventory.partials.subscriber-tab')
                         </div>
                     @endif
 

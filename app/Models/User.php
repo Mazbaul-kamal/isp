@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Modules\Inventory\Models\InventoryHolding;
 use App\Modules\Network\Models\Zone;
 use App\Modules\Resellers\Models\Reseller;
 use Database\Factories\UserFactory;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -141,5 +143,15 @@ class User extends Authenticatable
         }
 
         return $zones->flatMap(fn (Zone $zone): array => [$zone->id, ...$zone->descendantIds()])->unique()->values()->all();
+    }
+
+    /**
+     * Stock this technician has taken from the store and not yet installed or returned.
+     *
+     * @return HasMany<InventoryHolding, $this>
+     */
+    public function inventoryHoldings(): HasMany
+    {
+        return $this->hasMany(InventoryHolding::class)->where('qty', '>', 0);
     }
 }

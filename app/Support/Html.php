@@ -35,6 +35,12 @@ class Html
         'rejected' => 'danger',
         'offline' => 'danger',
         'terminated' => 'dark',
+        'in_stock' => 'success',
+        'issued' => 'info',
+        'installed' => 'primary',
+        'faulty' => 'danger',
+        'written_off' => 'secondary',
+        'low_stock' => 'warning',
     ];
 
     public static function badge(?string $status, ?string $label = null): string

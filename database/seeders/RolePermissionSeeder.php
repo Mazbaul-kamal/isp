@@ -26,7 +26,7 @@ class RolePermissionSeeder extends Seeder
         'Manager' => ['*', '!roles.manage', '!settings.update'],
         'Billing Officer' => ['dashboard.view', 'subscribers.view', 'subscribers.status', 'subscribers.package', 'packages.view', 'billing.*', 'payments.*', 'reports.view', 'sms.send'],
         'Collector' => ['subscribers.view', 'payments.collect'],
-        'Technician' => ['subscribers.view', 'subscribers.kyc', 'connections.view', 'connections.manage', 'routers.view', 'zones.view', 'tickets.view', 'tickets.create', 'tickets.update', 'inventory.view'],
+        'Technician' => ['subscribers.view', 'subscribers.kyc', 'connections.view', 'connections.manage', 'routers.view', 'zones.view', 'tickets.view', 'tickets.create', 'tickets.update', 'inventory.use'],
         'Support Agent' => ['dashboard.view', 'subscribers.view', 'connections.view', 'connections.manage', 'packages.view', 'tickets.*', 'outages.manage', 'sms.send'],
         'Reseller' => ['reseller.panel'],
     ];

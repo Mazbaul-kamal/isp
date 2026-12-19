@@ -208,6 +208,30 @@ return [
         ],
     ],
 
+    'inventory' => [
+        'name' => 'Inventory',
+        'toggleable' => true,
+        'permissions' => [
+            'inventory.view' => 'View stock, serials and the stock ledger',
+            'inventory.manage' => 'Add, edit and delete inventory items',
+            'inventory.stock' => 'Stock in, stock out and repaired units',
+            'inventory.issue' => 'Issue stock to technicians or subscribers and take returns',
+            'inventory.use' => 'Carry stock and install it from the technician app',
+        ],
+        'navigation' => [
+            [
+                'group' => 'Inventory',
+                'order' => 35,
+                'items' => [
+                    ['label' => 'Items & stock', 'route' => 'inventory.items.index', 'active' => 'inventory.items.*', 'icon' => 'box-seam', 'permission' => 'inventory.view'],
+                    ['label' => 'Stock ledger', 'route' => 'inventory.movements.index', 'active' => 'inventory.movements.*', 'icon' => 'journal-text', 'permission' => 'inventory.view'],
+                    ['label' => 'Serial numbers', 'route' => 'inventory.serials.index', 'active' => 'inventory.serials.*', 'icon' => 'upc-scan', 'permission' => 'inventory.view'],
+                    ['label' => 'Technician stock', 'route' => 'inventory.holdings', 'active' => 'inventory.holdings', 'icon' => 'person-badge', 'permission' => 'inventory.view'],
+                ],
+            ],
+        ],
+    ],
+
     'technician' => [
         'name' => 'Technician app',
         'toggleable' => true,

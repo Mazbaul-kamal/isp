@@ -112,7 +112,7 @@ Each phase ends with: migrations + seeders run, Pest tests green, `npm run build
 - [x] **Phase 5 — Payments & collector PWA**: counter payment; collector PWA (area list, due list, collect, 80mm/SMS receipt); bKash/Nagad/Rocket manual verification queue; `PaymentGateway` interface; collector cash submission & reconciliation; A4 + thermal receipts PDF.
 - [x] **Phase 6 — Resellers**: reseller accounts, wholesale prices, balance recharge, scoped reseller panel, commission & statement.
 - [x] **Phase 7 — Support & field service**: tickets (portal/phone/SMS), SLA timers, technician PWA with notes + photos, status SMS, zone outage notices.
-- [ ] **Phase 8 — Inventory**: items, serials, stock in/out, issue to technician/customer.
+- [x] **Phase 8 — Inventory**: items, serials, stock in/out, issue to technician/customer.
 - [ ] **Phase 9 — Self-care portal (PWA)**: OTP login, package & expiry, invoices, bKash/Nagad submission, tickets, upgrade request.
 - [ ] **Phase 10 — Accounts & HR**: income/expense, cash/bank/wallet books, P&L by zone, payroll, collector commission.
 - [ ] **Phase 11 — Reports & polish**: full dashboard (ApexCharts), all reports with PDF/Excel, Reverb realtime, N+1/index review, OWASP/security review, UI polish; `DemoSeeder` (Sky Link Broadband, Bogura: 3 routers, 8 zones, 2,500 subscribers, 6 months of data, 3 resellers).

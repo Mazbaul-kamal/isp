@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Technician\Http\Controllers\TechnicianController;
+use App\Modules\Technician\Http\Controllers\TechnicianStockController;
 use Illuminate\Support\Facades\Route;
 
 // The manifest, service worker and offline page load without a session (browsers fetch them without cookies).
@@ -19,4 +20,10 @@ Route::middleware(['auth', '2fa.admin', 'module:support', 'can:tickets.update'])
     Route::get('jobs/{connection}', 'job')->name('job');
     Route::post('jobs/{connection}/install', 'install')->name('install');
     Route::get('outages', 'outages')->name('outages');
+});
+
+Route::middleware(['auth', '2fa.admin', 'module:support', 'module:inventory', 'can:tickets.update', 'can:inventory.use'])->prefix('technician')->name('technician.')->controller(TechnicianStockController::class)->group(function () {
+    Route::get('stock', 'index')->name('stock');
+    Route::get('stock/use', 'installForm')->name('stock.use');
+    Route::post('stock/use', 'install')->name('stock.install');
 });
