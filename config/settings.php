@@ -71,6 +71,16 @@ return [
     'billing.sms_reminder_template' => 'প্রিয় {name}, আপনার ইন্টারনেট বিল {amount} বকেয়া, শেষ তারিখ {due_date}। সংযোগ চালু রাখতে বিল পরিশোধ করুন। - {company}',
     'billing.sms_disconnect_template' => 'প্রিয় {name}, বিল বকেয়া থাকায় আপনার ইন্টারনেট সংযোগ বন্ধ করা হয়েছে। বকেয়া {amount}। পরিশোধ করলেই চালু হবে। - {company}',
 
+    // Support tickets and outage notices
+    'support.sms_created' => true,
+    'support.sms_assigned' => true,
+    'support.sms_resolved' => true,
+    'support.sms_created_template' => 'প্রিয় {name}, আপনার অভিযোগ গ্রহণ করা হয়েছে। টিকেট নং {number}। আমরা দ্রুত সমাধানের চেষ্টা করছি। - {company}',
+    'support.sms_assigned_template' => 'প্রিয় {name}, টিকেট {number} এর জন্য টেকনিশিয়ান {technician} ({technician_phone}) কে দায়িত্ব দেওয়া হয়েছে। - {company}',
+    'support.sms_resolved_template' => 'প্রিয় {name}, আপনার টিকেট {number} সমাধান হয়েছে। সমস্যা থাকলে {company_phone} নম্বরে জানান। - {company}',
+    'support.sms_outage_start_template' => '{zone} এলাকায় সাময়িক সমস্যা: {message} সম্ভাব্য সমাধান {until}। অসুবিধার জন্য দুঃখিত। - {company}',
+    'support.sms_outage_end_template' => '{zone} এলাকার ইন্টারনেট সেবা আবার স্বাভাবিক হয়েছে। ধন্যবাদ। - {company}',
+
     /*
     | Keys stored encrypted in the database.
     */

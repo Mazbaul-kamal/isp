@@ -92,6 +92,14 @@ class Format
     }
 
     /**
+     * Length of time between now and the date without "ago"/"from now", e.g. "3 hours".
+     */
+    public static function span(CarbonInterface $date): string
+    {
+        return self::digits($date->copy()->locale(app()->getLocale())->diffForHumans(now(), CarbonInterface::DIFF_ABSOLUTE, false, 2));
+    }
+
+    /**
      * Relative time ("৫ মিনিট আগে") with localized digits.
      */
     public static function ago(CarbonInterface|string|null $date): string

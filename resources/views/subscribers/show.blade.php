@@ -10,7 +10,12 @@
         Subscriber::STATUS_SUSPENDED => ['Suspend', 'pause-circle', ''],
         Subscriber::STATUS_TERMINATED => ['Terminate', 'x-octagon', 'text-danger'],
     ];
-    $tab = request('tab') === 'billing' && $user->can('billing.view') ? 'billing' : 'connection';
+    $showTickets = $user->can('tickets.view') && app(\App\Modules\Core\Services\ModuleRegistry::class)->isEnabled('support');
+    $tab = match (true) {
+        request('tab') === 'billing' && $user->can('billing.view') => 'billing',
+        request('tab') === 'tickets' && $showTickets => 'tickets',
+        default => 'connection',
+    };
     $canDelete = $user->can('subscribers.delete') && in_array($subscriber->status, [Subscriber::STATUS_PENDING, Subscriber::STATUS_TERMINATED], true);
 @endphp
 @section('title', $subscriber->name)
@@ -187,6 +192,9 @@
                         @can('billing.view')
                             <li class="nav-item" role="presentation"><button @class(['nav-link', 'active' => $tab === 'billing']) data-bs-toggle="tab" data-bs-target="#tab-billing" type="button" role="tab">{{ __('Billing') }}</button></li>
                         @endcan
+                        @if ($showTickets)
+                            <li class="nav-item" role="presentation"><button @class(['nav-link', 'active' => $tab === 'tickets']) data-bs-toggle="tab" data-bs-target="#tab-tickets" type="button" role="tab">{{ __('Tickets') }}</button></li>
+                        @endif
                         @can('subscribers.kyc')
                             <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-documents" type="button" role="tab">{{ __('Documents') }} <span class="badge text-bg-light">{{ Format::number($subscriber->media->count()) }}</span></button></li>
                         @endcan
@@ -232,6 +240,12 @@
                             @include('billing.partials.subscriber-tab')
                         </div>
                     @endcan
+
+                    @if ($showTickets)
+                        <div @class(['tab-pane fade', 'show active' => $tab === 'tickets']) id="tab-tickets" role="tabpanel">
+                            @include('support.partials.subscriber-tab')
+                        </div>
+                    @endif
 
                     @can('subscribers.kyc')
                         <div class="tab-pane fade" id="tab-documents" role="tabpanel">

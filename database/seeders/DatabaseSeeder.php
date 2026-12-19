@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             GeoSeeder::class,
             RolePermissionSeeder::class,
+            TicketCategorySeeder::class,
         ]);
 
         $admin = User::query()->firstOrCreate(

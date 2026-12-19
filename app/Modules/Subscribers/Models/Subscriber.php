@@ -13,6 +13,7 @@ use App\Modules\Network\Models\Package;
 use App\Modules\Network\Models\Router;
 use App\Modules\Network\Models\Zone;
 use App\Modules\Resellers\Models\Reseller;
+use App\Modules\Support\Models\Ticket;
 use Database\Factories\SubscriberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -247,6 +248,14 @@ class Subscriber extends Model implements HasMedia
     public function reseller(): BelongsTo
     {
         return $this->belongsTo(Reseller::class)->withTrashed();
+    }
+
+    /**
+     * @return HasMany<Ticket, $this>
+     */
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
     }
 
     /**

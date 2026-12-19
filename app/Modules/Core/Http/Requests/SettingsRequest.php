@@ -11,7 +11,7 @@ use Spatie\Permission\Models\Role;
 
 class SettingsRequest extends FormRequest
 {
-    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'subscribers', 'billing', 'network'];
+    public const GROUPS = ['general', 'localization', 'modules', 'security', 'sms', 'subscribers', 'billing', 'support', 'network'];
 
     public function authorize(): bool
     {
@@ -24,10 +24,10 @@ class SettingsRequest extends FormRequest
             $this->merge(['phone' => BdPhone::normalize($this->input('phone'))]);
         }
 
-        $flags = ['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode', 'auto_disconnect', 'sms_invoice', 'sms_payment', 'sms_reminder', 'sms_disconnect'];
+        $flags = ['bangla_numerals', 'show_english_alongside', 'require_2fa_for_admins', 'demo_mode', 'auto_disconnect', 'sms_invoice', 'sms_payment', 'sms_reminder', 'sms_disconnect', 'sms_created', 'sms_assigned', 'sms_resolved'];
 
         foreach ($flags as $flag) {
-            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network', 'billing'], true)) {
+            if ($this->has($flag) || in_array($this->route('group'), ['localization', 'security', 'network', 'billing', 'support'], true)) {
                 $this->merge([$flag => $this->boolean($flag)]);
             }
         }
@@ -92,6 +92,16 @@ class SettingsRequest extends FormRequest
                 'sms_reminder_template' => ['required', 'string', 'max:480'],
                 'sms_disconnect_template' => ['required', 'string', 'max:480'],
             ],
+            'support' => [
+                'sms_created' => ['boolean'],
+                'sms_assigned' => ['boolean'],
+                'sms_resolved' => ['boolean'],
+                'sms_created_template' => ['required', 'string', 'max:480'],
+                'sms_assigned_template' => ['required', 'string', 'max:480'],
+                'sms_resolved_template' => ['required', 'string', 'max:480'],
+                'sms_outage_start_template' => ['required', 'string', 'max:480'],
+                'sms_outage_end_template' => ['required', 'string', 'max:480'],
+            ],
             'subscribers' => [
                 'code_prefix' => ['required', 'alpha_dash', 'max:8'],
                 'connection_charge' => ['required', 'numeric', 'min:0', 'max:999999'],
@@ -127,6 +137,11 @@ class SettingsRequest extends FormRequest
             'sms_payment_template' => __('Payment received SMS'),
             'sms_reminder_template' => __('Due reminder SMS'),
             'sms_disconnect_template' => __('Disconnection SMS'),
+            'sms_created_template' => __('Ticket received SMS'),
+            'sms_assigned_template' => __('Technician assigned SMS'),
+            'sms_resolved_template' => __('Ticket resolved SMS'),
+            'sms_outage_start_template' => __('Outage notice SMS'),
+            'sms_outage_end_template' => __('Service restored SMS'),
         ];
     }
 }

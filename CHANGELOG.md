@@ -2,6 +2,21 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.7.0] - 2026-12-19
+
+### Added
+- Support tickets: phone, walk-in, SMS, portal and field channels; ticket for a subscriber (search by name, phone, ID or PPPoE) or for a walk-in contact; category, priority, assignee and a full history with notes and photos.
+- SLA: due time = category hours × priority factor (urgent ¼, high ½, normal 1, low 2). `php artisan tickets:sla` runs every 10 minutes, marks overdue tickets and notifies the assignee and dispatchers.
+- Status SMS to the customer when a ticket is opened, assigned and resolved, with on/off switches and Bangla templates in Settings → Support.
+- In-app notifications for ticket assignment and SLA breach.
+- Ticket categories with default SLA hours (seven defaults seeded).
+- Outage notices: announce a fault for one or more zones (sub-zones included), SMS to their active subscribers, and an "all clear" SMS when it is fixed.
+- Technician app (installable PWA at `/technician`): my open and finished tickets, update status with a note and photos, open a ticket from the field, survey/installation jobs, and outages in my areas.
+- Tickets tab on the subscriber profile.
+
+### Changed
+- The collector and technician apps share one field-app layout and service worker.
+
 ## [0.6.0] - 2026-12-19
 
 ### Added

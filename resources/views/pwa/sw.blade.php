@@ -1,6 +1,7 @@
-{{-- Collector service worker. Network first for pages; the offline page is shown when there is no connection.
-     Nothing is stored for offline use: payments are only taken online. --}}
-const CACHE = 'mkodex-collector-v{{ config('app.version') }}';
+{{-- Field app service worker (collector, technician). Network first for pages; the offline page is shown when there is no connection.
+     Nothing is stored for offline use: payments and ticket updates are only saved online. --}}
+const PREFIX = 'mkodex-{{ $app }}-';
+const CACHE = PREFIX + 'v{{ config('app.version') }}';
 const OFFLINE = @json($offline);
 const ASSETS = [OFFLINE, @json(Vite::asset('resources/scss/app.scss'))];
 
@@ -11,7 +12,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys()
-            .then((keys) => Promise.all(keys.filter((key) => key.startsWith('mkodex-collector-') && key !== CACHE).map((key) => caches.delete(key))))
+            .then((keys) => Promise.all(keys.filter((key) => key.startsWith(PREFIX) && key !== CACHE).map((key) => caches.delete(key))))
             .then(() => self.clients.claim()),
     );
 });

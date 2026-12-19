@@ -183,4 +183,44 @@ return [
         ],
     ],
 
+    'support' => [
+        'name' => 'Support & field service',
+        'toggleable' => true,
+        'permissions' => [
+            'tickets.view' => 'View tickets',
+            'tickets.create' => 'Open tickets',
+            'tickets.update' => 'Add notes and change ticket status',
+            'tickets.assign' => 'Assign tickets to staff',
+            'tickets.delete' => 'Delete tickets',
+            'tickets.categories' => 'Manage ticket categories and SLA',
+            'outages.manage' => 'Announce and close zone outages',
+        ],
+        'navigation' => [
+            [
+                'group' => 'Support',
+                'order' => 30,
+                'items' => [
+                    ['label' => 'Tickets', 'route' => 'tickets.index', 'active' => 'tickets.*', 'icon' => 'headset', 'permission' => 'tickets.view'],
+                    ['label' => 'Outages', 'route' => 'outages.index', 'active' => 'outages.*', 'icon' => 'cone-striped', 'permission' => 'tickets.view'],
+                    ['label' => 'Ticket Categories', 'route' => 'ticket-categories.index', 'active' => 'ticket-categories.*', 'icon' => 'tags', 'permission' => 'tickets.categories'],
+                ],
+            ],
+        ],
+    ],
+
+    'technician' => [
+        'name' => 'Technician app',
+        'toggleable' => true,
+        'permissions' => [],
+        'navigation' => [
+            [
+                'group' => 'Support',
+                'order' => 30,
+                'items' => [
+                    ['label' => 'Technician App', 'route' => 'technician.home', 'active' => 'technician.*', 'icon' => 'phone', 'permission' => 'tickets.update'],
+                ],
+            ],
+        ],
+    ],
+
 ];

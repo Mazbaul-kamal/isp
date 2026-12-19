@@ -36,10 +36,25 @@ function initSelects(root) {
             return;
         }
 
+        // data-remote="/url" searches the server: the URL gets ?q= and returns [{value, text}].
+        const remote = el.dataset.remote;
+
         new TomSelect(el, {
             plugins: el.multiple ? ['remove_button'] : [],
             allowEmptyOption: true,
             maxOptions: 500,
+            ...(remote ? {
+                loadThrottle: 300,
+                shouldLoad: (query) => query.length >= 2,
+                load: (query, callback) => {
+                    const url = new URL(remote, window.location.origin);
+                    url.searchParams.set('q', query);
+                    fetch(url, { headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } })
+                        .then((response) => response.json())
+                        .then(callback)
+                        .catch(() => callback());
+                },
+            } : {}),
             render: {
                 no_results: () => `<div class="no-results p-2 text-body-secondary">${t('No results found')}</div>`,
             },

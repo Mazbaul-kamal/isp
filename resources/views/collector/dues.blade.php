@@ -1,4 +1,4 @@
-@extends('layouts.collector')
+@extends('layouts.field', ['fieldApp' => 'collector'])
 @php use App\Support\Format; use App\Support\Html; @endphp
 @section('title', $zone?->localName() ?? ($search !== '' ? __('Search') : __('Dues')))
 @section('back', route('collector.home'))

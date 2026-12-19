@@ -16,6 +16,8 @@ use App\Modules\Subscribers\Models\ConnectionRequest;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Subscribers\Services\SubscriberNetworkService;
 use App\Modules\Subscribers\Services\SubscriberService;
+use App\Support\Format;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -94,7 +96,31 @@ class SubscriberController extends Controller
             'ledger' => $subscriber->ledger()->latest('id')->limit(30)->get(),
             'charges' => $subscriber->charges()->whereNull('invoice_id')->latest('id')->get(),
             'outstanding' => (float) $subscriber->invoices()->open()->sum('due'),
+            'tickets' => app(ModuleRegistry::class)->isEnabled('support')
+                ? $subscriber->tickets()->with(['category:id,name,name_bn', 'assignee:id,name'])->latest('id')->limit(15)->get()
+                : collect(),
         ]);
+    }
+
+    /**
+     * Search for pickers (tom-select): ID, name, mobile or PPPoE username.
+     */
+    public function lookup(Request $request): JsonResponse
+    {
+        Gate::authorize('subscribers.view');
+        $term = Format::toAsciiDigits(trim((string) $request->query('q', '')));
+
+        if (mb_strlen($term) < 2) {
+            return response()->json([]);
+        }
+
+        $results = Subscriber::query()
+            ->where(fn ($q) => $q->where('code', 'like', "%{$term}%")->orWhere('name', 'like', "%{$term}%")
+                ->orWhere('phone', 'like', "%{$term}%")->orWhere('pppoe_username', 'like', "%{$term}%"))
+            ->orderBy('name')->limit(20)->get(['id', 'code', 'name', 'phone'])
+            ->map(fn (Subscriber $s): array => ['value' => (string) $s->id, 'text' => $s->code.' · '.$s->name.' · '.$s->phone]);
+
+        return response()->json($results);
     }
 
     public function edit(Subscriber $subscriber): View

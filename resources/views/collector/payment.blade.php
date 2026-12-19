@@ -1,4 +1,4 @@
-@extends('layouts.collector')
+@extends('layouts.field', ['fieldApp' => 'collector'])
 @php use App\Support\Format; use App\Modules\Billing\Models\Payment; @endphp
 @section('title', __('Receipt').' '.$payment->receipt_no)
 @section('back', $payment->subscriber ? route('collector.subscriber', $payment->subscriber) : route('collector.home'))

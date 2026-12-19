@@ -8,6 +8,7 @@
         'sms' => ['SMS Gateway', 'chat-dots'],
         'subscribers' => ['Subscribers', 'people'],
         'billing' => ['Billing Rules', 'receipt'],
+        'support' => ['Support', 'headset'],
         'network' => ['Network', 'router'],
     ];
     $canUpdate = auth()->user()->can('settings.update');

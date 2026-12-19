@@ -24,6 +24,11 @@ class DashboardController extends Controller
             return redirect()->route('collector.home');
         }
 
+        // Technicians land in their app.
+        if (Gate::denies('dashboard.view') && Gate::allows('tickets.update') && app(ModuleRegistry::class)->isEnabled('technician') && app(ModuleRegistry::class)->isEnabled('support')) {
+            return redirect()->route('technician.home');
+        }
+
         Gate::authorize('dashboard.view');
 
         $staff = User::query()->toBase()

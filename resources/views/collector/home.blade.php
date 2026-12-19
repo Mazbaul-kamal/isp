@@ -1,4 +1,4 @@
-@extends('layouts.collector')
+@extends('layouts.field', ['fieldApp' => 'collector'])
 @php use App\Support\Format; @endphp
 @section('title', __('Collector'))
 

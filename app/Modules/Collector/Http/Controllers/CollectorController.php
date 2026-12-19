@@ -14,6 +14,7 @@ use App\Modules\Billing\Services\PaymentService;
 use App\Modules\Network\Models\Zone;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Support\Format;
+use App\Support\Pwa\FieldPwa;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -165,33 +166,12 @@ class CollectorController extends Controller
 
     public function manifest(): Response
     {
-        $name = (string) setting('general.company_name');
-
-        return response((string) json_encode([
-            'name' => $name.' · '.__('Collector'),
-            'short_name' => __('Collector'),
-            'start_url' => route('collector.home', absolute: false),
-            'scope' => '/collector/',
-            'display' => 'standalone',
-            'orientation' => 'portrait',
-            'background_color' => '#ffffff',
-            'theme_color' => '#0B7A5A',
-            'lang' => app()->getLocale(),
-            'icons' => [
-                ['src' => asset('icons/icon-192.png'), 'sizes' => '192x192', 'type' => 'image/png'],
-                ['src' => asset('icons/icon-512.png'), 'sizes' => '512x512', 'type' => 'image/png'],
-                ['src' => asset('icons/maskable-512.png'), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
-            ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 200, ['Content-Type' => 'application/manifest+json']);
+        return FieldPwa::manifest(__('Collector'), 'collector.home', '/collector/');
     }
 
     public function serviceWorker(): Response
     {
-        return response(view('collector.sw', ['offline' => route('collector.offline', absolute: false)])->render(), 200, [
-            'Content-Type' => 'application/javascript',
-            'Service-Worker-Allowed' => '/collector/',
-            'Cache-Control' => 'no-cache',
-        ]);
+        return FieldPwa::serviceWorker('collector', 'collector.offline', '/collector/');
     }
 
     public function offline(): View

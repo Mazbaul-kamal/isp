@@ -128,3 +128,33 @@
         }
     }
 }
+
+// Field photos on ticket updates
+.ticket-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+
+    img {
+        border: 1px solid var(--bs-border-color);
+        border-radius: $border-radius-sm;
+        height: 4.5rem;
+        object-fit: cover;
+        width: 4.5rem;
+    }
+}
+
+.timeline-icon-success {
+    background: var(--bs-success-bg-subtle);
+    color: var(--bs-success-text-emphasis);
+}
+
+.timeline-icon-warning {
+    background: var(--bs-warning-bg-subtle);
+    color: var(--bs-warning-text-emphasis);
+}
+
+.text-prewrap {
+    white-space: pre-line;
+}

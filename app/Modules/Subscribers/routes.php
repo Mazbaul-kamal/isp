@@ -29,6 +29,7 @@ Route::middleware(['auth', '2fa.admin'])->group(function () {
         Route::delete('media/{media}', 'destroyMedia')->name('media.destroy');
     });
 
+    Route::get('subscribers/lookup', [SubscriberController::class, 'lookup'])->name('subscribers.lookup');
     Route::resource('subscribers', SubscriberController::class);
 
     Route::post('connections/{connection}/{step}', [ConnectionRequestController::class, 'step'])

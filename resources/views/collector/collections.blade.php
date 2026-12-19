@@ -1,4 +1,4 @@
-@extends('layouts.collector')
+@extends('layouts.field', ['fieldApp' => 'collector'])
 @php use App\Support\Format; use App\Support\Html; use App\Modules\Billing\Models\Payment; use App\Modules\Billing\Models\CollectorSubmission; @endphp
 @section('title', __('My cash'))
 

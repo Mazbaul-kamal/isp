@@ -1,4 +1,4 @@
-@extends('layouts.collector')
+@extends('layouts.field', ['fieldApp' => 'collector'])
 @php use App\Support\Format; use App\Support\Html; use App\Modules\Billing\Models\Payment; @endphp
 @section('title', $subscriber->localName())
 @section('back', url()->previous() !== url()->current() ? url()->previous() : route('collector.dues'))
