@@ -29,7 +29,7 @@
     <div x-data="{ method: 'cash' }">
         <x-form.input name="amount" type="number" min="1" step="0.01" :label="__('Amount')" :value="$amount" icon="currency-exchange" required
             :help="__('Paid first to the oldest bill. Anything extra is kept as advance.')" />
-        <x-form.select name="method" :label="__('Method')" :options="collect(Payment::METHODS)->map(fn ($m) => __($m))->all()" value="cash" :tom="false" required x-model="method" />
+        <x-form.select name="method" :label="__('Method')" :options="collect(Payment::METHODS)->only(Payment::COUNTER_METHODS)->map(fn ($m) => __($m))->all()" value="cash" :tom="false" required x-model="method" />
         <div x-show="method !== 'cash'" x-cloak>
             <x-form.input name="trx_id" :label="__('Transaction ID')" autocomplete="off" :help="__('Required for bKash, Nagad and Rocket. A transaction ID can only be used once.')" />
             <x-form.input name="sender_number" :label="__('Sender number')" inputmode="tel" placeholder="01XXXXXXXXX" />

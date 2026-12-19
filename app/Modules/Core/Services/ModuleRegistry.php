@@ -67,6 +67,7 @@ class ModuleRegistry
 
     /**
      * Sidebar groups for the given user: enabled modules, permitted items, merged by group name.
+     * Items flagged 'reseller' show only to reseller logins.
      *
      * @return list<array{group: string, items: list<array<string, mixed>>}>
      */
@@ -84,6 +85,7 @@ class ModuleRegistry
                     $group['items'],
                     fn (array $item): bool => Route::has($item['route'])
                         && (empty($item['permission']) || ($user?->can($item['permission']) ?? false))
+                        && (empty($item['reseller']) || $user?->reseller_id !== null)
                 ));
 
                 if ($items === []) {

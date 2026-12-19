@@ -3,9 +3,11 @@
 namespace App\Modules\Subscribers\DataTables;
 
 use App\Models\User;
+use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Network\Models\Package;
 use App\Modules\Network\Models\Router;
 use App\Modules\Network\Models\Zone;
+use App\Modules\Resellers\Models\Reseller;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Support\DataTables\Column;
 use App\Support\DataTables\DataTable;
@@ -96,6 +98,25 @@ class SubscriberDataTable extends DataTable
             Filter::select('router_id', __('Router'), Router::query()->orderBy('name')->pluck('name', 'id')->all()),
             Filter::select('sync_status', __('Router sync'), ['failed' => __('Failed'), 'pending' => __('Pending')]),
             Filter::dateRange('expires_at', __('Expires')),
+            ...$this->resellerFilter(),
+        ];
+    }
+
+    /**
+     * @return list<Filter>
+     */
+    private function resellerFilter(): array
+    {
+        if (! app(ModuleRegistry::class)->isEnabled('resellers')) {
+            return [];
+        }
+
+        $options = ['own' => __('Own subscribers')] + Reseller::query()->orderBy('name')->get()
+            ->mapWithKeys(fn (Reseller $r) => [(string) $r->id => $r->displayName()])->all();
+
+        return [
+            Filter::select('reseller_id', __('Reseller'), $options)
+                ->using(fn (Builder $q, mixed $value) => $value === 'own' ? $q->whereNull('reseller_id') : $q->where('reseller_id', $value)),
         ];
     }
 

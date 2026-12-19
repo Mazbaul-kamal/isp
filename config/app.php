@@ -31,7 +31,7 @@ return [
 
     'product_domain' => 'isp.mkodex.com',
 
-    'version' => '0.5.0',
+    'version' => '0.6.0',
 
     'vendor' => [
         'name' => 'Mkodex',

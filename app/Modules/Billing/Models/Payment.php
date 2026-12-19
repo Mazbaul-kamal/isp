@@ -56,7 +56,14 @@ class Payment extends Model
         'nagad' => 'Nagad',
         'rocket' => 'Rocket',
         'bank' => 'Bank',
+        'reseller' => 'Reseller balance',
     ];
+
+    /** Methods staff can pick when they take a payment by hand. */
+    public const COUNTER_METHODS = ['cash', 'bkash', 'nagad', 'rocket', 'bank'];
+
+    /** Methods that are confirmed the moment they are recorded. */
+    public const INSTANT_METHODS = ['cash', 'reseller'];
 
     /** Methods that carry a transaction ID. */
     public const WALLETS = ['bkash', 'nagad', 'rocket', 'bank'];
@@ -81,6 +88,7 @@ class Payment extends Model
         'counter' => 'Office counter',
         'collector' => 'Collector',
         'portal' => 'Self-care portal',
+        'reseller' => 'Reseller',
     ];
 
     protected function casts(): array

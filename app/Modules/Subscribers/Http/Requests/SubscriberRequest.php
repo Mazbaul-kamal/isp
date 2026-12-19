@@ -78,6 +78,7 @@ class SubscriberRequest extends FormRequest
             'billing_day' => ['nullable', 'integer', 'between:1,28'],
             'monthly_discount' => ['nullable', 'numeric', 'min:0', 'max:999999'],
             'notes' => ['nullable', 'string', 'max:1000'],
+            'reseller_id' => ['nullable', Rule::exists('resellers', 'id')->whereNull('deleted_at')],
             'activate' => ['boolean'],
             'photo' => ['nullable', 'file', $images, 'max:2048'],
             'nid_files' => ['nullable', 'array', 'max:2'],
@@ -106,6 +107,7 @@ class SubscriberRequest extends FormRequest
             'pppoe_password' => __('PPPoE password'),
             'static_ip' => __('Static IP'),
             'billing_day' => __('Billing day'),
+            'reseller_id' => __('Reseller'),
             'nid_files.*' => __('NID copy'),
             'documents.*' => __('Document'),
         ];

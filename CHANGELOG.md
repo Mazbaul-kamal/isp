@@ -2,6 +2,18 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.6.0] - 2026-12-19
+
+### Added
+- Resellers: accounts with commission rate, credit limit, an auto-renew switch and one or more panel logins.
+- Reseller balance: recharge (cash, bKash, Nagad, Rocket, bank with reference) and manual adjustment with a reason. Every change is a statement line with the running balance.
+- Wholesale prices per reseller and package (default: package price less the commission), plus a suggested retail price.
+- Renewal from the reseller balance: the customer's bills are paid at full price (payment method "Reseller balance"), and the reseller pays the wholesale price. An expired line comes back on.
+- Automatic renewal of new bills when the reseller's balance allows.
+- Commission credited when a reseller's customer pays the office directly. A cancelled payment gives the renewal cost back or takes the commission back.
+- Reseller panel at `/reseller`: overview, own subscribers (add, edit, activate, renew), price list, statement and statement PDF.
+- Office side: reseller list, profile with statement, package-price editor and statement PDF; a reseller field on the subscriber form; a reseller filter (including "own subscribers") on the subscriber list.
+
 ## [0.5.0] - 2026-12-19
 
 ### Added

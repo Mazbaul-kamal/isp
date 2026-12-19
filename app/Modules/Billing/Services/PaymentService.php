@@ -3,6 +3,8 @@
 namespace App\Modules\Billing\Services;
 
 use App\Models\User;
+use App\Modules\Billing\Events\PaymentVerified;
+use App\Modules\Billing\Events\PaymentVoided;
 use App\Modules\Billing\Models\CollectorSubmission;
 use App\Modules\Billing\Models\Invoice;
 use App\Modules\Billing\Models\Payment;
@@ -41,7 +43,7 @@ class PaymentService
             throw new InvalidArgumentException(__('The amount must be more than zero.'));
         }
 
-        $verified = $data['method'] === 'cash' || (bool) $by?->can('payments.verify');
+        $verified = in_array($data['method'], Payment::INSTANT_METHODS, true) || (bool) $by?->can('payments.verify');
 
         $payment = DB::transaction(function () use ($subscriber, $data, $source, $by, $verified): Payment {
             Subscriber::query()->whereKey($subscriber->id)->lockForUpdate()->first();
@@ -143,6 +145,8 @@ class PaymentService
                 $this->refreshSubmission($submission);
             }
 
+            PaymentVoided::dispatch($payment, $wasVerified);
+
             Invoice::query()->whereIn('id', $invoiceIds)->get()->each(fn (Invoice $invoice) => $this->billing->recalculate($invoice));
             $this->billing->settle($subscriber);
         });
@@ -242,6 +246,7 @@ class PaymentService
         ]), $payment);
 
         $this->billing->settle($subscriber);
+        PaymentVerified::dispatch($payment);
         $this->reconnectIfCleared($subscriber->refresh());
     }
 

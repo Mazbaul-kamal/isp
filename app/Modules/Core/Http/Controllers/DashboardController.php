@@ -14,6 +14,11 @@ class DashboardController extends Controller
 {
     public function __invoke(): View|RedirectResponse
     {
+        // Reseller logins have their own panel.
+        if (auth()->user()?->reseller_id && app(ModuleRegistry::class)->isEnabled('resellers')) {
+            return redirect()->route('reseller.home');
+        }
+
         // Field staff land in their mobile app instead of the office dashboard.
         if (Gate::denies('dashboard.view') && Gate::allows('payments.collect') && app(ModuleRegistry::class)->isEnabled('collector')) {
             return redirect()->route('collector.home');

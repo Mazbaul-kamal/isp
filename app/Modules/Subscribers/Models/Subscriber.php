@@ -12,6 +12,7 @@ use App\Modules\Network\Models\NetworkNode;
 use App\Modules\Network\Models\Package;
 use App\Modules\Network\Models\Router;
 use App\Modules\Network\Models\Zone;
+use App\Modules\Resellers\Models\Reseller;
 use Database\Factories\SubscriberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -71,12 +72,13 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @property-read Package|null $package
  * @property-read Router|null $router
  * @property-read Zone|null $zone
+ * @property-read Reseller|null $reseller
  */
 #[Fillable([
     'name', 'name_bn', 'phone', 'alt_phone', 'email', 'nid', 'dob', 'gender', 'guardian_name',
     'address', 'upazila_id', 'zone_id', 'network_node_id', 'port', 'onu_mac', 'onu_serial',
     'router_id', 'package_id', 'connection_type', 'pppoe_username', 'pppoe_password', 'static_ip',
-    'connection_date', 'billing_day', 'expires_at', 'monthly_discount', 'notes',
+    'connection_date', 'billing_day', 'expires_at', 'monthly_discount', 'notes', 'reseller_id',
 ])]
 #[Hidden(['pppoe_password'])]
 #[UseFactory(SubscriberFactory::class)]
@@ -237,6 +239,14 @@ class Subscriber extends Model implements HasMedia
     public function ledger(): HasMany
     {
         return $this->hasMany(LedgerEntry::class);
+    }
+
+    /**
+     * @return BelongsTo<Reseller, $this>
+     */
+    public function reseller(): BelongsTo
+    {
+        return $this->belongsTo(Reseller::class)->withTrashed();
     }
 
     /**

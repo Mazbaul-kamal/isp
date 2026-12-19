@@ -3,10 +3,14 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Modules\Billing\Events\InvoiceGenerated;
+use App\Modules\Billing\Events\PaymentVerified;
+use App\Modules\Billing\Events\PaymentVoided;
 use App\Modules\Billing\Listeners\BillOnActivation;
 use App\Modules\Core\Policies\UserPolicy;
 use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Core\Services\SettingsService;
+use App\Modules\Resellers\Listeners\ResellerBillingListener;
 use App\Modules\Subscribers\Events\SubscriberStatusChanged;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
@@ -50,6 +54,9 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Event::listen(SubscriberStatusChanged::class, BillOnActivation::class);
+        Event::listen(InvoiceGenerated::class, [ResellerBillingListener::class, 'invoiceGenerated']);
+        Event::listen(PaymentVerified::class, [ResellerBillingListener::class, 'paymentVerified']);
+        Event::listen(PaymentVoided::class, [ResellerBillingListener::class, 'paymentVoided']);
 
         Route::pattern('locale', 'bn|en');
 

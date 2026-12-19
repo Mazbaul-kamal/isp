@@ -128,6 +128,10 @@
                     @endif
                     <dt class="col-5">{{ __('Address') }}</dt><dd class="col-7">{{ $subscriber->address ?: '—' }}</dd>
                     <dt class="col-5">{{ __('Zone') }}</dt><dd class="col-7">{{ $subscriber->zone?->localName() ?? '—' }}</dd>
+                    @if ($subscriber->reseller)
+                        <dt class="col-5">{{ __('Reseller') }}</dt>
+                        <dd class="col-7">@can('resellers.view')<a href="{{ route('resellers.show', $subscriber->reseller) }}">{{ $subscriber->reseller->displayName() }}</a>@else{{ $subscriber->reseller->displayName() }}@endcan</dd>
+                    @endif
                     @if ($subscriber->upazila)
                         <dt class="col-5">{{ __('Upazila') }}</dt><dd class="col-7">{{ $subscriber->upazila->localName() }}, {{ $subscriber->upazila->district->localName() }}</dd>
                     @endif

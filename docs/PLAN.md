@@ -110,7 +110,7 @@ Each phase ends with: migrations + seeders run, Pest tests green, `npm run build
 - [x] **Phase 3 — Subscribers**: profile with KYC docs (FilePond); PPPoE sync to router; new-connection workflow (request → survey → install → charge → active); package change with pro-rata; shift, suspend, terminate; Excel import; **import existing secrets from MikroTik**.
 - [x] **Phase 4 — Billing**: scheduled daily invoice generation (per billing day or fixed date); pro-rata, discounts, extra charges, advance balance; grace period → auto disconnect; payment → instant reconnect; sync queue with retries + sync log UI; SMS bill reminders.
 - [x] **Phase 5 — Payments & collector PWA**: counter payment; collector PWA (area list, due list, collect, 80mm/SMS receipt); bKash/Nagad/Rocket manual verification queue; `PaymentGateway` interface; collector cash submission & reconciliation; A4 + thermal receipts PDF.
-- [ ] **Phase 6 — Resellers**: reseller accounts, wholesale prices, balance recharge, scoped reseller panel, commission & statement.
+- [x] **Phase 6 — Resellers**: reseller accounts, wholesale prices, balance recharge, scoped reseller panel, commission & statement.
 - [ ] **Phase 7 — Support & field service**: tickets (portal/phone/SMS), SLA timers, technician PWA with notes + photos, status SMS, zone outage notices.
 - [ ] **Phase 8 — Inventory**: items, serials, stock in/out, issue to technician/customer.
 - [ ] **Phase 9 — Self-care portal (PWA)**: OTP login, package & expiry, invoices, bKash/Nagad submission, tickets, upgrade request.

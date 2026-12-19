@@ -4,6 +4,7 @@ use App\Modules\Core\Http\Middleware\EnsureModuleEnabled;
 use App\Modules\Core\Http\Middleware\EnsureUserIsActive;
 use App\Modules\Core\Http\Middleware\RequireTwoFactorForAdmins;
 use App\Modules\Core\Http\Middleware\SetLocale;
+use App\Modules\Resellers\Http\Middleware\EnsureReseller;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -30,6 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
             '2fa.admin' => RequireTwoFactorForAdmins::class,
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
+            'reseller' => EnsureReseller::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('login'));

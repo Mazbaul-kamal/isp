@@ -2,6 +2,7 @@
 
 namespace App\Modules\Billing\Services;
 
+use App\Modules\Billing\Events\InvoiceGenerated;
 use App\Modules\Billing\Models\BillingRun;
 use App\Modules\Billing\Models\Invoice;
 use App\Modules\Billing\Models\InvoiceItem;
@@ -144,6 +145,11 @@ class BillingService
 
             return $invoice->refresh();
         });
+
+        if ($invoice) {
+            InvoiceGenerated::dispatch($invoice);
+            $invoice->refresh();
+        }
 
         if ($invoice && $invoice->isOpen()) {
             $this->notifier->invoice($invoice);

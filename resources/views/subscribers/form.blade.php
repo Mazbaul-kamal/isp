@@ -2,6 +2,14 @@
 @php
     use App\Modules\Subscribers\Models\Subscriber;
     $editing = $subscriber->exists;
+    // The reseller panel reuses this form with its own routes and without office-only fields.
+    $panel = $panel ?? false;
+    $indexUrl = $panel ? route('reseller.subscribers.index') : route('subscribers.index');
+    $showUrl = $editing ? ($panel ? route('reseller.subscribers.show', $subscriber) : route('subscribers.show', $subscriber)) : null;
+    $action = $editing
+        ? ($panel ? route('reseller.subscribers.update', $subscriber) : route('subscribers.update', $subscriber))
+        : ($panel ? route('reseller.subscribers.store') : route('subscribers.store'));
+    $resellers = $resellers ?? [];
     $packageOptions = $packages->mapWithKeys(fn ($p) => [$p->id => $p->localName().' · '.$p->speedLabel().' · '.\App\Support\Format::money($p->price)])->all();
     if ($editing && $subscriber->package && ! isset($packageOptions[$subscriber->package_id])) {
         $packageOptions[$subscriber->package_id] = $subscriber->package->localName().' ('.__('Inactive').')';
@@ -12,9 +20,9 @@
 @section('content')
     <x-page-header :title="$editing ? $subscriber->name : bi('Add subscriber')"
         :description="$connection ? __('From connection request :number', ['number' => $connection->number]) : null"
-        :breadcrumbs="[__('Subscribers') => route('subscribers.index'), ($editing ? $subscriber->code : __('Add')) => $editing ? route('subscribers.show', $subscriber) : null, ...($editing ? [__('Edit') => null] : [])]" />
+        :breadcrumbs="[__('Subscribers') => $indexUrl, ($editing ? $subscriber->code : __('Add')) => $showUrl, ...($editing ? [__('Edit') => null] : [])]" />
 
-    <form method="POST" action="{{ $editing ? route('subscribers.update', $subscriber) : route('subscribers.store') }}" enctype="multipart/form-data" novalidate>
+    <form method="POST" action="{{ $action }}" enctype="multipart/form-data" novalidate>
         @csrf
         @if ($editing) @method('PUT') @endif
         @if ($connection)
@@ -77,7 +85,13 @@
                         <div class="row">
                             <x-form.input name="connection_date" :label="__('Connection date')" :value="$subscriber->connection_date?->toDateString()" data-datepicker class="col-md-4 mb-3" />
                             <x-form.input name="billing_day" type="number" min="1" max="28" :label="__('Billing day')" :value="$subscriber->billing_day" :help="__('Day of month, 1–28. Blank = connection day.')" class="col-md-4 mb-3" />
-                            <x-form.input name="monthly_discount" type="number" step="0.01" min="0" :label="__('Monthly discount (৳)')" :value="$subscriber->monthly_discount" class="col-md-4 mb-3" />
+                            @unless ($panel)
+                                <x-form.input name="monthly_discount" type="number" step="0.01" min="0" :label="__('Monthly discount (৳)')" :value="$subscriber->monthly_discount" class="col-md-4 mb-3" />
+                                @if ($resellers !== [])
+                                    <x-form.select name="reseller_id" :label="__('Reseller')" :options="$resellers" :value="$subscriber->reseller_id" :placeholder="__('Own subscriber (no reseller)')" class="col-md-6 mb-3"
+                                        :help="__('A reseller\'s subscribers show in its panel and are renewed from its balance.')" />
+                                @endif
+                            @endunless
                             <x-form.textarea name="notes" :label="__('Notes')" :value="$subscriber->notes" rows="2" class="col-12 mb-0" />
                         </div>
                     </div>
@@ -116,7 +130,7 @@
         </div>
 
         <div class="d-flex justify-content-end gap-2 mt-4">
-            <a href="{{ $editing ? route('subscribers.show', $subscriber) : route('subscribers.index') }}" class="btn btn-white">{{ __('Cancel') }}</a>
+            <a href="{{ $showUrl ?? $indexUrl }}" class="btn btn-white">{{ __('Cancel') }}</a>
             <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> {{ $editing ? __('Save changes') : __('Add subscriber') }}</button>
         </div>
     </form>

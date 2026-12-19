@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use App\Modules\Network\Models\Zone;
+use App\Modules\Resellers\Models\Reseller;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -33,6 +35,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property Carbon|null $two_factor_confirmed_at
  * @property Carbon|null $last_login_at
  * @property string|null $last_login_ip
+ * @property int|null $reseller_id
+ * @property-read Reseller|null $reseller
  */
 #[Fillable(['name', 'email', 'phone', 'password', 'status', 'locale', 'theme', 'avatar_path'])]
 #[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
@@ -101,6 +105,16 @@ class User extends Authenticatable
     public function scopeActive(Builder $query): void
     {
         $query->where('status', self::STATUS_ACTIVE);
+    }
+
+    /**
+     * The reseller this login belongs to (reseller panel users only).
+     *
+     * @return BelongsTo<Reseller, $this>
+     */
+    public function reseller(): BelongsTo
+    {
+        return $this->belongsTo(Reseller::class);
     }
 
     /**

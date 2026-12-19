@@ -67,7 +67,7 @@ class PendingPaymentDataTable extends DataTable
     public function filters(): array
     {
         return [
-            Filter::select('method', __('Method'), collect(Payment::METHODS)->except('cash')->map(fn (string $m): string => __($m))->all()),
+            Filter::select('method', __('Method'), collect(Payment::METHODS)->except(Payment::INSTANT_METHODS)->map(fn (string $m): string => __($m))->all()),
             Filter::select('source', __('Taken at'), collect(Payment::SOURCES)->map(fn (string $s): string => __($s))->all()),
         ];
     }

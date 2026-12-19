@@ -37,7 +37,7 @@ class PaymentRequest extends FormRequest
     {
         return [
             'amount' => ['required', 'numeric', 'min:1', 'max:9999999'],
-            'method' => ['required', Rule::in(array_keys(Payment::METHODS))],
+            'method' => ['required', Rule::in(Payment::COUNTER_METHODS)],
             'trx_id' => [
                 'nullable', 'required_if:method,bkash,nagad,rocket', 'string', 'max:60',
                 Rule::unique('payments', 'trx_id')->where('method', $this->input('method'))->where(fn ($q) => $q->where('status', '!=', Payment::STATUS_VOID)),

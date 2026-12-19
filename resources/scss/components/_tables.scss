@@ -119,3 +119,8 @@
     max-height: 60vh;
     overflow-y: auto;
 }
+
+// Editable price cells (reseller package prices)
+.price-input-cell {
+    min-width: 8.5rem;
+}

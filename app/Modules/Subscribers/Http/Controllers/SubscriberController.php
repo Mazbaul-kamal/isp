@@ -4,10 +4,12 @@ namespace App\Modules\Subscribers\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Models\Upazila;
+use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Network\Models\NetworkNode;
 use App\Modules\Network\Models\Package;
 use App\Modules\Network\Models\Router;
 use App\Modules\Network\Models\Zone;
+use App\Modules\Resellers\Models\Reseller;
 use App\Modules\Subscribers\DataTables\SubscriberDataTable;
 use App\Modules\Subscribers\Http\Requests\SubscriberRequest;
 use App\Modules\Subscribers\Models\ConnectionRequest;
@@ -77,7 +79,7 @@ class SubscriberController extends Controller
         Gate::authorize('subscribers.view');
 
         $subscriber->load([
-            'zone', 'package', 'router', 'networkNode', 'upazila.district', 'creator:id,name',
+            'zone', 'package', 'router', 'networkNode', 'upazila.district', 'creator:id,name', 'reseller',
             'statusLogs.user:id,name', 'packageChanges.fromPackage', 'packageChanges.toPackage', 'packageChanges.user:id,name',
             'shifts.user:id,name', 'shifts.fromZone', 'shifts.toZone', 'media',
         ]);
@@ -153,6 +155,9 @@ class SubscriberController extends Controller
             'nodes' => NetworkNode::query()->orderBy('type')->orderBy('name')->get()->mapWithKeys(fn (NetworkNode $n) => [$n->id => $n->label()])->all(),
             'upazilas' => Upazila::query()->with('district')->orderBy('name')->get()
                 ->mapWithKeys(fn (Upazila $u) => [$u->id => $u->localName().', '.$u->district->localName()])->all(),
+            'resellers' => app(ModuleRegistry::class)->isEnabled('resellers')
+                ? Reseller::query()->orderBy('name')->get()->mapWithKeys(fn (Reseller $r) => [$r->id => $r->displayName()])->all()
+                : [],
         ];
     }
 }

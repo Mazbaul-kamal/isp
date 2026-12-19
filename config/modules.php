@@ -153,4 +153,34 @@ return [
         ],
     ],
 
+    'resellers' => [
+        'name' => 'Resellers',
+        'toggleable' => true,
+        'permissions' => [
+            'resellers.view' => 'View resellers and their statements',
+            'resellers.manage' => 'Add, edit and delete resellers and their prices',
+            'resellers.recharge' => 'Recharge and adjust reseller balances',
+            'reseller.panel' => 'Use the reseller panel (reseller logins)',
+        ],
+        'navigation' => [
+            [
+                'group' => 'Customers',
+                'order' => 10,
+                'items' => [
+                    ['label' => 'Resellers', 'route' => 'resellers.index', 'active' => 'resellers.*', 'icon' => 'shop', 'permission' => 'resellers.view'],
+                ],
+            ],
+            [
+                'group' => 'Reseller Panel',
+                'order' => 5,
+                'items' => [
+                    ['label' => 'Overview', 'route' => 'reseller.home', 'icon' => 'speedometer2', 'permission' => 'reseller.panel', 'reseller' => true],
+                    ['label' => 'My Subscribers', 'route' => 'reseller.subscribers.index', 'active' => 'reseller.subscribers.*', 'icon' => 'people-fill', 'permission' => 'reseller.panel', 'reseller' => true],
+                    ['label' => 'Price List', 'route' => 'reseller.prices', 'icon' => 'tags', 'permission' => 'reseller.panel', 'reseller' => true],
+                    ['label' => 'Statement', 'route' => 'reseller.statement', 'icon' => 'journal-text', 'permission' => 'reseller.panel', 'reseller' => true],
+                ],
+            ],
+        ],
+    ],
+
 ];
