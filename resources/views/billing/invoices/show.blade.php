@@ -89,7 +89,7 @@
                             <tbody>
                                 @foreach ($invoice->payments as $payment)
                                     <tr>
-                                        <td><span class="fw-medium">{{ $payment->receipt_no }}</span><div class="small text-body-secondary">{{ Format::dateTime($payment->collected_at) }}</div></td>
+                                        <td><a href="{{ route('payments.receipt', $payment) }}" target="_blank" rel="noopener" class="fw-medium">{{ $payment->receipt_no }}</a><div class="small text-body-secondary">{{ Format::dateTime($payment->collected_at) }}</div></td>
                                         <td>{{ __(Payment::METHODS[$payment->method] ?? $payment->method) }}@if ($payment->trx_id)<div class="small"><code>{{ $payment->trx_id }}</code></div>@endif</td>
                                         <td class="small">{{ $payment->collector->name ?? '—' }}</td>
                                         <td class="text-end text-nowrap">{{ Format::money($payment->pivot->amount) }}</td>

@@ -48,6 +48,8 @@ class UserRequest extends FormRequest
             'locale' => ['nullable', Rule::in(config('app.supported_locales'))],
             'roles' => ['required', 'array', 'min:1'],
             'roles.*' => ['string', Rule::in($assignable)],
+            'zones' => ['nullable', 'array'],
+            'zones.*' => ['integer', 'exists:zones,id'],
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
         ];
     }

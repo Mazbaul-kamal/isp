@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Modules\Network\Models\Zone;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -99,5 +101,31 @@ class User extends Authenticatable
     public function scopeActive(Builder $query): void
     {
         $query->where('status', self::STATUS_ACTIVE);
+    }
+
+    /**
+     * Areas a collector or technician works in. None means every area.
+     *
+     * @return BelongsToMany<Zone, $this>
+     */
+    public function zones(): BelongsToMany
+    {
+        return $this->belongsToMany(Zone::class, 'user_zone');
+    }
+
+    /**
+     * Zone ids this user may work in (with sub-zones), or null for every zone.
+     *
+     * @return list<int>|null
+     */
+    public function workZoneIds(): ?array
+    {
+        $zones = $this->zones()->get();
+
+        if ($zones->isEmpty()) {
+            return null;
+        }
+
+        return $zones->flatMap(fn (Zone $zone): array => [$zone->id, ...$zone->descendantIds()])->unique()->values()->all();
     }
 }

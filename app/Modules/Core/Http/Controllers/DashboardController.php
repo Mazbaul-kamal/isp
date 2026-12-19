@@ -4,14 +4,21 @@ namespace App\Modules\Core\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Modules\Core\Services\ModuleRegistry;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Spatie\Activitylog\Models\Activity;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(): View|RedirectResponse
     {
+        // Field staff land in their mobile app instead of the office dashboard.
+        if (Gate::denies('dashboard.view') && Gate::allows('payments.collect') && app(ModuleRegistry::class)->isEnabled('collector')) {
+            return redirect()->route('collector.home');
+        }
+
         Gate::authorize('dashboard.view');
 
         $staff = User::query()->toBase()

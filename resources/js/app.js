@@ -25,6 +25,7 @@ import { initRemoteModals, initRemoteOffcanvas } from './modules/remote-modal';
 import { initAjaxForms } from './modules/ajax-form';
 import { initRouterProfiles } from './modules/router-profiles';
 import { initPackageQuote } from './modules/package-quote';
+import { initServiceWorker, initAutoSubmit } from './modules/pwa';
 
 window.bootstrap = bootstrap;
 window.Mkodex = { toast, confirm: confirmDialog };
@@ -49,6 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
         import('./modules/uploads').then(({ initUploads }) => initUploads(document));
     }
     initPackageQuote();
+    initAutoSubmit();
+    initServiceWorker();
 
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 });

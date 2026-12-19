@@ -91,7 +91,10 @@
                         <td class="text-end text-nowrap">{{ Format::money($payment->amount) }}</td>
                         <td>
                             {!! Html::badge($payment->status, __(Payment::STATUSES[$payment->status] ?? $payment->status)) !!}
-                            @if ($payment->status !== Payment::STATUS_VOID)
+                            @if (in_array($payment->status, [Payment::STATUS_VERIFIED, Payment::STATUS_PENDING], true))
+                                <a href="{{ route('payments.receipt', $payment) }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" title="{{ __('Receipt') }}"><i class="bi bi-file-earmark-pdf"></i><span class="visually-hidden">{{ __('Receipt') }}</span></a>
+                            @endif
+                            @if (! in_array($payment->status, [Payment::STATUS_VOID, Payment::STATUS_REJECTED], true))
                                 @can('payments.void')
                                     <button type="button" class="btn btn-sm btn-ghost text-danger" data-remote-offcanvas="{{ route('payments.void.form', $payment) }}" title="{{ __('Cancel payment') }}"><i class="bi bi-x-circle"></i><span class="visually-hidden">{{ __('Cancel payment') }}</span></button>
                                 @endcan

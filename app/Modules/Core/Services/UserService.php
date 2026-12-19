@@ -27,6 +27,7 @@ class UserService
 
             $this->storeAvatar($user, $data['avatar'] ?? null);
             $user->syncRoles($data['roles'] ?? []);
+            $user->zones()->sync($data['zones'] ?? []);
 
             return $user;
         });
@@ -63,6 +64,9 @@ class UserService
                         ->withProperties(['old' => $before, 'new' => $after])
                         ->log('Roles changed');
                 }
+
+                // The admin user form always sends roles; an empty area list means "all areas".
+                $user->zones()->sync($data['zones'] ?? []);
             }
 
             return $user;

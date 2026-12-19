@@ -1,0 +1,151 @@
+// Collector PWA: phone-first shell with a sticky top bar and a bottom tab bar.
+.collector-app {
+    background: var(--bs-tertiary-bg);
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+}
+
+.collector-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding: 0.25rem 0.75rem;
+    padding-top: calc(0.25rem + env(safe-area-inset-top));
+    background: var(--bs-body-bg);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.collector-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    min-width: 0;
+}
+
+.collector-content {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1rem 0.875rem;
+}
+
+.collector-credit {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--bs-tertiary-color);
+}
+
+.collector-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1030;
+    display: flex;
+    background: var(--bs-body-bg);
+    border-top: 1px solid var(--bs-border-color);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.collector-tab {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.5rem 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+
+    .bi {
+        font-size: 1.3rem;
+    }
+
+    &.active {
+        color: var(--bs-primary);
+        font-weight: 600;
+    }
+}
+
+.collector-search {
+    position: relative;
+
+    .bi {
+        position: absolute;
+        left: 0.9rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--bs-tertiary-color);
+    }
+
+    .form-control {
+        padding-left: 2.5rem;
+    }
+}
+
+.collector-stat {
+    display: block;
+    height: 100%;
+    padding: 0.875rem;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    color: inherit;
+    text-decoration: none;
+}
+
+.collector-stat-label {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+.collector-stat-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.collector-list .list-group-item {
+    padding: 0.75rem 0.875rem;
+}
+
+.collector-list-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary);
+    flex-shrink: 0;
+}
+
+.collector-amount .form-control {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.collector-done {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 0.5rem;
+    border-radius: 50%;
+    background: var(--bs-success-bg-subtle);
+    color: var(--bs-success);
+    font-size: 2rem;
+}
+
+.collector-done-wait {
+    background: var(--bs-warning-bg-subtle);
+    color: var(--bs-warning-text-emphasis);
+}
+
+// Keep toasts above the bottom tab bar.
+.collector-app .toast-stack {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}

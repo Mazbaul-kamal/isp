@@ -120,6 +120,8 @@ return [
             'payments.view' => 'View payments',
             'payments.collect' => 'Receive payments',
             'payments.void' => 'Cancel payments',
+            'payments.verify' => 'Verify bKash, Nagad, Rocket and bank payments',
+            'payments.reconcile' => 'Receive cash from collectors',
         ],
         'navigation' => [
             [
@@ -127,8 +129,25 @@ return [
                 'order' => 20,
                 'items' => [
                     ['label' => 'Invoices', 'route' => 'invoices.index', 'active' => 'invoices.*', 'icon' => 'receipt', 'permission' => 'billing.view'],
-                    ['label' => 'Payments', 'route' => 'payments.index', 'active' => 'payments.*', 'icon' => 'cash-coin', 'permission' => 'payments.view'],
+                    ['label' => 'Payments', 'route' => 'payments.index', 'active' => 'payments.index', 'icon' => 'cash-coin', 'permission' => 'payments.view'],
+                    ['label' => 'Verify Payments', 'route' => 'payments.verification', 'active' => 'payments.verification', 'icon' => 'patch-check', 'permission' => 'payments.verify'],
+                    ['label' => 'Cash Submissions', 'route' => 'submissions.index', 'active' => 'submissions.*', 'icon' => 'safe', 'permission' => 'payments.reconcile'],
                     ['label' => 'Billing Runs', 'route' => 'billing-runs.index', 'active' => 'billing-runs.*', 'icon' => 'calendar-check', 'permission' => 'billing.generate'],
+                ],
+            ],
+        ],
+    ],
+
+    'collector' => [
+        'name' => 'Collector app',
+        'toggleable' => true,
+        'permissions' => [],
+        'navigation' => [
+            [
+                'group' => 'Billing',
+                'order' => 20,
+                'items' => [
+                    ['label' => 'Collector App', 'route' => 'collector.home', 'active' => 'collector.*', 'icon' => 'phone', 'permission' => 'payments.collect'],
                 ],
             ],
         ],

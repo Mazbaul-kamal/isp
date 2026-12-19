@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Modules\Core\DataTables\UserDataTable;
 use App\Modules\Core\Http\Requests\UserRequest;
 use App\Modules\Core\Services\UserService;
+use App\Modules\Network\Models\Zone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -31,7 +32,7 @@ class UserController extends Controller
     {
         Gate::authorize('create', User::class);
 
-        return view('core.users.form', ['user' => new User(['status' => User::STATUS_ACTIVE]), 'roles' => $this->assignableRoles()]);
+        return view('core.users.form', ['user' => new User(['status' => User::STATUS_ACTIVE]), 'roles' => $this->assignableRoles(), 'zones' => Zone::treeOptions()]);
     }
 
     public function store(UserRequest $request): RedirectResponse
@@ -45,7 +46,7 @@ class UserController extends Controller
     {
         Gate::authorize('update', $user);
 
-        return view('core.users.form', ['user' => $user->load('roles'), 'roles' => $this->assignableRoles()]);
+        return view('core.users.form', ['user' => $user->load('roles', 'zones'), 'roles' => $this->assignableRoles(), 'zones' => Zone::treeOptions()]);
     }
 
     public function update(UserRequest $request, User $user): RedirectResponse

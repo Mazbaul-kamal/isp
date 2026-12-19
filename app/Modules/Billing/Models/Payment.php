@@ -28,6 +28,10 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string|null $trx_id
  * @property string|null $sender_number
  * @property string $status
+ * @property string $source
+ * @property string $gateway
+ * @property int|null $submission_id
+ * @property string|null $reject_reason
  * @property int|null $collected_by
  * @property int|null $verified_by
  * @property Carbon|null $collected_at
@@ -39,7 +43,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property-read Subscriber|null $subscriber
  * @property-read User|null $collector
  */
-#[Fillable(['subscriber_id', 'amount', 'method', 'trx_id', 'sender_number', 'status', 'collected_by', 'verified_by', 'collected_at', 'verified_at', 'note'])]
+#[Fillable(['subscriber_id', 'amount', 'method', 'trx_id', 'sender_number', 'status', 'source', 'gateway', 'collected_by', 'verified_by', 'collected_at', 'verified_at', 'note'])]
 #[UseFactory(PaymentFactory::class)]
 class Payment extends Model
 {
@@ -72,6 +76,13 @@ class Payment extends Model
         self::STATUS_VOID => 'Void',
     ];
 
+    /** Where the payment was taken. */
+    public const SOURCES = [
+        'counter' => 'Office counter',
+        'collector' => 'Collector',
+        'portal' => 'Self-care portal',
+    ];
+
     protected function casts(): array
     {
         return [
@@ -84,7 +95,7 @@ class Payment extends Model
 
     public function getActivitylogOptions(): LogOptions
     {
-        return LogOptions::defaults()->logOnly(['receipt_no', 'amount', 'method', 'trx_id', 'status', 'void_reason'])
+        return LogOptions::defaults()->logOnly(['receipt_no', 'amount', 'method', 'trx_id', 'status', 'void_reason', 'reject_reason'])
             ->logOnlyDirty()->dontLogEmptyChanges()->useLogName('billing');
     }
 
@@ -126,6 +137,19 @@ class Payment extends Model
     public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    /**
+     * @return BelongsTo<CollectorSubmission, $this>
+     */
+    public function submission(): BelongsTo
+    {
+        return $this->belongsTo(CollectorSubmission::class, 'submission_id');
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === self::STATUS_PENDING;
     }
 
     public function isVerified(): bool

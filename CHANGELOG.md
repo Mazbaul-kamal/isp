@@ -2,6 +2,16 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.5.0] - 2026-12-19
+
+### Added
+- Collector app (installable PWA at `/collector`): areas with dues, due list and search, collect cash/bKash/Nagad/Rocket, receipt page with 80mm print and SMS, daily collections, and cash submission to the office.
+- Work areas on staff accounts: collectors see only subscribers in their areas.
+- Verify Payments queue: wallet and bank payments wait until someone checks the transaction, then are verified (bill paid, line turned back on) or rejected with a reason.
+- Cash Submissions: cash still with each collector, receive a submission with the counted amount, and record a shortage or extra.
+- Money receipts as A4 and 80mm thermal PDFs, from the payment list, the subscriber billing tab and the invoice page.
+- `PaymentGateway` contract with a manual gateway, ready for SSLCommerz or bKash PGW.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added

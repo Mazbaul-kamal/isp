@@ -49,6 +49,7 @@ $theme-colors: map-merge($theme-colors, $custom-colors);
 @import 'layouts/sidebar';
 @import 'layouts/topbar';
 @import 'layouts/auth';
+@import 'layouts/collector';
 @import 'components/logo';
 @import 'components/buttons';
 @import 'components/cards';

@@ -33,6 +33,9 @@
         <div x-show="method !== 'cash'" x-cloak>
             <x-form.input name="trx_id" :label="__('Transaction ID')" autocomplete="off" :help="__('Required for bKash, Nagad and Rocket. A transaction ID can only be used once.')" />
             <x-form.input name="sender_number" :label="__('Sender number')" inputmode="tel" placeholder="01XXXXXXXXX" />
+            @cannot('payments.verify')
+                <div class="alert alert-warning small">{{ __('Mobile banking and bank payments are added to the bill after the office verifies them.') }}</div>
+            @endcannot
         </div>
         <x-form.input name="collected_at" :label="__('Received at')" data-datepicker="datetime" :value="now()->format('Y-m-d H:i')" />
         <x-form.input name="note" :label="__('Note')" class="mb-0" />

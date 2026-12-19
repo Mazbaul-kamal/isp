@@ -55,15 +55,29 @@ class PaymentDataTable extends DataTable
                 ->render(fn (Payment $p): string => Html::badge($p->status, __(Payment::STATUSES[$p->status] ?? $p->status)))
                 ->exportUsing(fn (Payment $p): string => __(Payment::STATUSES[$p->status] ?? $p->status)),
             Column::make('actions', '')->column(null)->notExportable()->class('text-end')
-                ->render(fn (Payment $p): string => $p->status !== Payment::STATUS_VOID && auth()->user()?->can('payments.void')
-                    ? '<button type="button" class="btn btn-sm btn-ghost text-danger" data-remote-offcanvas="'.e(route('payments.void.form', $p)).'"><i class="bi bi-x-circle"></i> '.e(__('Cancel')).'</button>'
-                    : ''),
+                ->render(function (Payment $p): string {
+                    $items = [];
+
+                    if (in_array($p->status, [Payment::STATUS_VERIFIED, Payment::STATUS_PENDING], true)) {
+                        $items[] = ['label' => __('Receipt (A4)'), 'icon' => 'file-earmark-pdf', 'url' => route('payments.receipt', $p)];
+                        $items[] = ['label' => __('Receipt (80mm)'), 'icon' => 'printer', 'url' => route('payments.receipt', [$p, 'paper' => 'thermal'])];
+                    }
+
+                    $html = Html::actions($items);
+
+                    if ($p->status !== Payment::STATUS_VOID && $p->status !== Payment::STATUS_REJECTED && auth()->user()?->can('payments.void')) {
+                        $html = '<div class="d-flex justify-content-end align-items-center gap-1"><button type="button" class="btn btn-sm btn-ghost text-danger" data-remote-offcanvas="'.e(route('payments.void.form', $p)).'"><i class="bi bi-x-circle"></i> '.e(__('Cancel')).'</button>'.$html.'</div>';
+                    }
+
+                    return $html;
+                }),
         ];
     }
 
     public function filters(): array
     {
         return [
+            Filter::select('source', __('Taken at'), collect(Payment::SOURCES)->map(fn (string $s): string => __($s))->all()),
             Filter::select('method', __('Method'), collect(Payment::METHODS)->map(fn (string $m): string => __($m))->all()),
             Filter::select('status', __('Status'), collect(Payment::STATUSES)->map(fn (string $s): string => __($s))->all()),
             Filter::select('collected_by', __('Received by'), User::query()->whereIn('id', Payment::query()->select('collected_by')->distinct())->orderBy('name')->pluck('name', 'id')->all()),

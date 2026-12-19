@@ -64,6 +64,10 @@ class PaymentController extends Controller
             return $this->failed($request, $e->getMessage());
         }
 
+        if ($payment->isPending()) {
+            return $this->done($request, __('Payment :receipt saved. It is added to the bill after it is verified.', ['receipt' => $payment->receipt_no]), route('subscribers.show', [$subscriber, 'tab' => 'billing']));
+        }
+
         $due = $this->billing->outstanding($subscriber) / 100;
 
         return $this->done($request, __('Payment :amount received. Receipt :receipt.', ['amount' => Format::money($payment->amount), 'receipt' => $payment->receipt_no])

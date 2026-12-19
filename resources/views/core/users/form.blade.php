@@ -40,6 +40,8 @@
                     @php $self = $editing && auth()->user()->is($user); @endphp
                     <x-form.select name="roles[]" :label="__('Role')" :options="$roles->mapWithKeys(fn ($r) => [$r => __($r)])->all()" :value="$user->roles->pluck('name')->all()" multiple required :disabled="$self" />
                     <x-form.select name="status" :label="__('Status')" :options="['active' => __('Active'), 'inactive' => __('Inactive')]" :value="$user->status" :tom="false" required :disabled="$self" />
+                    <x-form.select name="zones[]" :label="__('Work areas')" :options="$zones" :value="$user->exists ? $user->zones->pluck('id')->all() : []" multiple
+                        :help="__('For collectors and technicians: they see subscribers of these areas only. Leave empty for all areas.')" />
                     @if ($self)
                         <input type="hidden" name="status" value="{{ $user->status }}">
                         @foreach ($user->roles as $role)
