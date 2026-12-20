@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Modules\Accounts\Services\BookkeepingService;
 use App\Modules\Billing\Events\InvoiceGenerated;
 use App\Modules\Billing\Events\PaymentVerified;
 use App\Modules\Billing\Events\PaymentVoided;
@@ -11,6 +12,7 @@ use App\Modules\Core\Policies\UserPolicy;
 use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Core\Services\SettingsService;
 use App\Modules\Resellers\Listeners\ResellerBillingListener;
+use App\Modules\Resellers\Models\ResellerTransaction;
 use App\Modules\Subscribers\Events\SubscriberStatusChanged;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
@@ -62,6 +64,10 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(InvoiceGenerated::class, [ResellerBillingListener::class, 'invoiceGenerated']);
         Event::listen(PaymentVerified::class, [ResellerBillingListener::class, 'paymentVerified']);
         Event::listen(PaymentVoided::class, [ResellerBillingListener::class, 'paymentVoided']);
+
+        Event::listen(PaymentVerified::class, [BookkeepingService::class, 'verified']);
+        Event::listen(PaymentVoided::class, [BookkeepingService::class, 'voided']);
+        ResellerTransaction::created(fn (ResellerTransaction $transaction) => app(BookkeepingService::class)->recharge($transaction));
 
         Route::pattern('locale', 'bn|en');
 

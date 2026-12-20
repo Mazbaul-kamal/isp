@@ -208,6 +208,27 @@ return [
         ],
     ],
 
+    'accounts' => [
+        'name' => 'Accounts & HR',
+        'toggleable' => true,
+        'permissions' => [
+            'accounts.view' => 'View account books and profit and loss',
+            'accounts.manage' => 'Manage books and post transactions',
+            'payroll.view' => 'View employees and payroll',
+            'payroll.manage' => 'Manage employees and pay salaries',
+        ],
+        'navigation' => [[
+            'group' => 'Accounts & HR', 'order' => 38,
+            'items' => [
+                ['label' => 'Account books', 'route' => 'accounts.books', 'icon' => 'bank', 'permission' => 'accounts.view'],
+                ['label' => 'Transactions', 'route' => 'accounts.ledger', 'icon' => 'journal-text', 'permission' => 'accounts.view'],
+                ['label' => 'Profit and loss by zone', 'route' => 'accounts.profit', 'icon' => 'bar-chart', 'permission' => 'accounts.view'],
+                ['label' => 'Employees', 'route' => 'accounts.employees', 'icon' => 'person-badge', 'permission' => 'payroll.view'],
+                ['label' => 'Payroll', 'route' => 'accounts.payroll', 'icon' => 'cash-stack', 'permission' => 'payroll.view'],
+            ],
+        ]],
+    ],
+
     'inventory' => [
         'name' => 'Inventory',
         'toggleable' => true,

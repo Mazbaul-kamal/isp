@@ -48,6 +48,13 @@ class Column
         return new self($key, $label);
     }
 
+    public static function money(string $key, string $label): self
+    {
+        return self::make($key, $label)->orderable()->class('text-end text-nowrap')
+            ->render(fn (Model $row): string => e(bdt($row->getAttribute($key))))
+            ->exportUsing(fn (Model $row): string => (string) $row->getAttribute($key));
+    }
+
     public function searchable(bool|Closure $searchable = true): self
     {
         if ($searchable instanceof Closure) {

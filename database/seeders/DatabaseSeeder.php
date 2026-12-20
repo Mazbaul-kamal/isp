@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             GeoSeeder::class,
             RolePermissionSeeder::class,
             TicketCategorySeeder::class,
+            AccountsSeeder::class,
         ]);
 
         $admin = User::query()->firstOrCreate(

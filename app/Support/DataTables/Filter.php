@@ -48,7 +48,7 @@ class Filter
             $to = $parts[1] ?? $from;
 
             if ($from && strtotime($from)) {
-                $query->where($column, '>=', date('Y-m-d 00:00:00', (int) strtotime($from)));
+                $query->where($column, '>=', date('Y-m-d', (int) strtotime($from)));
             }
 
             if ($to && strtotime($to)) {

@@ -2,6 +2,15 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.10.0] - 2026-12-20
+
+### Added
+
+- Account books for cash, banks and wallets with opening balances, verified subscriber receipts, reseller recharges, manual income and expenses, and transfers.
+- Cash-basis profit and loss by zone with date filters and exports. Receipt cancellations reverse income in the original zone.
+- Employee salary terms and monthly payroll with collector commission, deductions and an expense entry in the paying account.
+- Accounts & HR permissions and a module switch. The accounts seeder imports existing receipts and recharges and can be run again safely.
+
 ## [0.9.0] - 2026-12-19
 
 ### Added
