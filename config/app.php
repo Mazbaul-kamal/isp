@@ -33,7 +33,7 @@ return [
 
     'demo_staff_password' => env('DEMO_STAFF_PASSWORD'),
     'initial_admin_password' => env('INITIAL_ADMIN_PASSWORD'),
-    'version' => '0.11.0',
+    'version' => '0.12.0',
 
     'vendor' => [
         'name' => 'Mkodex',

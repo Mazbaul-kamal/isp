@@ -7,7 +7,7 @@ Product site: `isp.mkodex.com`
 
 ## Stack
 
-Laravel 13 · PHP 8.5 · MySQL 8 · Redis · Blade + Bootstrap 5.3 (SCSS) · Alpine.js · ApexCharts · Reverb · Fortify (2FA) · spatie/permission & activitylog · mPDF · maatwebsite/excel · Pest
+Laravel 13 · PHP 8.5 · MySQL 8 · Redis · Blade + Bootstrap 5.3 (SCSS) · Alpine.js · ApexCharts · Horizon · Reverb · Fortify (2FA) · spatie/permission & activitylog · mPDF · maatwebsite/excel · spatie/laravel-backup · Pest
 
 ## Local setup
 
@@ -75,6 +75,12 @@ The dashboard reloads authorized totals after changes to invoices, payments, cus
 | Code style | `vendor/bin/pint` |
 | Static analysis | `vendor/bin/phpstan analyse` |
 | Re-seed roles after adding a module | `php artisan db:seed --class=RolePermissionSeeder` |
+
+## Deployment and operations
+
+The VPS Compose stack runs the web application, MySQL, Redis, Horizon, Reverb, Nginx and a scheduler. Production backups include the application database and both upload disks. Set up the private environment file, first migration, TLS, background services and recovery checks using the [VPS and cPanel deployment guide](docs/DEPLOYMENT.md).
+
+For daily work, the [বাংলা ব্যবহার নির্দেশিকা](docs/USER_GUIDE_BN.md) covers staff and field workflows, customer self-service, reports and reconciliation.
 
 ## Documents
 

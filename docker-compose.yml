@@ -1,0 +1,119 @@
+x-runtime: &runtime
+  image: ${COMPOSE_PROJECT_NAME:-mkodex-isp}-app:${RELEASE_TAG:-local}
+  build:
+    context: .
+    target: app
+  env_file: ${ISP_ENV_FILE:-.env.production}
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?Set APP_KEY in the deployment env file}
+    DB_HOST: mysql
+    DB_PORT: 3306
+    DB_CONNECTION: mysql
+    DB_DATABASE: ${DB_DATABASE:?Set DB_DATABASE}
+    DB_USERNAME: ${DB_USERNAME:?Set a non-root DB_USERNAME}
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    REDIS_HOST: redis
+    REDIS_PORT: 6379
+    REDIS_PASSWORD: "null"
+    REDIS_CLIENT: predis
+    QUEUE_CONNECTION: redis
+    CACHE_STORE: redis
+    SESSION_DRIVER: redis
+    BROADCAST_CONNECTION: reverb
+    REVERB_HOST: reverb
+    REVERB_PORT: 8080
+    REVERB_SCHEME: http
+    REVERB_SERVER_HOST: 0.0.0.0
+    REVERB_SERVER_PORT: 8080
+    REVERB_PUBLIC_HOST: ${REVERB_PUBLIC_HOST:?Set the browser-facing hostname}
+    REVERB_PUBLIC_PORT: ${REVERB_PUBLIC_PORT:-443}
+    REVERB_PUBLIC_SCHEME: ${REVERB_PUBLIC_SCHEME:-https}
+    REVERB_ALLOWED_ORIGINS: ${REVERB_ALLOWED_ORIGINS:?Set the allowed browser hostname}
+    REVERB_APP_ID: ${REVERB_APP_ID:?Set REVERB_APP_ID}
+    REVERB_APP_KEY: ${REVERB_APP_KEY:?Set REVERB_APP_KEY}
+    REVERB_APP_SECRET: ${REVERB_APP_SECRET:?Set REVERB_APP_SECRET}
+    LOG_CHANNEL: stderr
+    BACKUP_PATH: /var/www/html/storage/app/backups
+  volumes:
+    - private-files:/var/www/html/storage/app/private
+    - public-files:/var/www/html/storage/app/public
+    - backups:/var/www/html/storage/app/backups
+  restart: unless-stopped
+  depends_on:
+    mysql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: ${DB_DATABASE:?Set DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME:?Set DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -e "SELECT 1"']
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    <<: *runtime
+
+  horizon:
+    <<: *runtime
+    command: ["php", "artisan", "horizon"]
+    stop_grace_period: 90s
+
+  reverb:
+    <<: *runtime
+    command: ["php", "artisan", "reverb:start"]
+
+  scheduler:
+    <<: *runtime
+    command: ["php", "artisan", "schedule:work"]
+    stop_grace_period: 5m
+
+  nginx:
+    build:
+      context: .
+      target: web
+    image: ${COMPOSE_PROJECT_NAME:-mkodex-isp}-web:${RELEASE_TAG:-local}
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8088}:80"
+    volumes:
+      - public-files:/var/www/html/storage/app/public:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/up"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on: [app, reverb]
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  redis-data:
+  private-files:
+  public-files:
+  backups:

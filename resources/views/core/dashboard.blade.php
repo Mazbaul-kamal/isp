@@ -10,8 +10,8 @@
 
     <div data-office-dashboard data-url="{{ route('dashboard.metrics') }}"
         @if(config('broadcasting.default') === 'reverb')
-            data-key="{{ config('broadcasting.connections.reverb.key') }}" data-host="{{ config('broadcasting.connections.reverb.options.host') }}"
-            data-port="{{ config('broadcasting.connections.reverb.options.port') }}" data-scheme="{{ config('broadcasting.connections.reverb.options.scheme') }}"
+            data-key="{{ config('broadcasting.connections.reverb.key') }}" data-host="{{ config('reverb.public.host') }}"
+            data-port="{{ config('reverb.public.port') }}" data-scheme="{{ config('reverb.public.scheme') }}"
             data-auth="{{ url('/broadcasting/auth') }}"
         @endif>
         @include('core.dashboard-metrics')

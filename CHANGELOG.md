@@ -2,6 +2,12 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.12.0] - 2026-12-21
+
+- Added a VPS Compose stack with PHP-FPM, Nginx, MySQL, Redis, Horizon, Reverb and a dedicated scheduler.
+- Restricted the Horizon dashboard and API to signed-in Super Admins and separated browser-facing Reverb settings from the internal publishing endpoint.
+- Scheduled database and media backups, retention cleanup and health monitoring. Added VPS and cPanel setup, upgrade and restore instructions and a Bangla operations manual.
+
 ## [0.11.0] - 2026-12-21
 
 - Added a zone-aware dashboard with six months of billing and collection figures, subscriber churn, package mix, ticket totals and sampled router sessions. Private Reverb notifications refresh the signed-in view.

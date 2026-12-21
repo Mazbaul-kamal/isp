@@ -22,6 +22,7 @@ use App\Modules\Support\Models\Ticket;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\DevCommands;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
@@ -30,6 +31,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Horizon\Horizon;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -74,6 +76,11 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(PaymentVerified::class, [BookkeepingService::class, 'verified']);
         Event::listen(PaymentVoided::class, [BookkeepingService::class, 'voided']);
         ResellerTransaction::created(fn (ResellerTransaction $transaction) => app(BookkeepingService::class)->recharge($transaction));
+
+        Horizon::auth(fn (Request $request): bool => $request->user()?->hasRole('Super Admin') === true);
+        if (config('queue.default') !== 'redis') {
+            DevCommands::except('horizon');
+        }
 
         if (config('broadcasting.default') === 'reverb') {
             DevCommands::artisan('reverb:start', 'reverb');

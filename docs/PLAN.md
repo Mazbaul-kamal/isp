@@ -116,7 +116,7 @@ Each phase ends with: migrations + seeders run, Pest tests green, `npm run build
 - [x] **Phase 9 — Self-care portal (PWA)**: OTP login, package & expiry, invoices, bKash/Nagad submission, tickets, upgrade request.
 - [x] **Phase 10 — Accounts & HR**: income/expense, cash/bank/wallet books, P&L by zone, payroll, collector commission.
 - [x] **Phase 11 — Reports & polish**: full dashboard (ApexCharts), all reports with PDF/Excel, Reverb realtime, N+1/index review, OWASP/security review, UI polish; `DemoSeeder` (Sky Link Broadband, Bogura: 3 routers, 8 zones, 2,500 subscribers, 6 months of data, 3 resellers).
-- [ ] **Phase 12 — Deployment & docs**: `docker-compose` (app, mysql, redis, horizon, reverb, nginx), VPS/cPanel guide, backup cron, `README.md` with demo logins, `CHANGELOG.md`, `docs/USER_GUIDE_BN.md`.
+- [x] **Phase 12 — Deployment & docs**: `docker-compose` (app, mysql, redis, horizon, reverb, nginx), VPS/cPanel guide, backup cron, `README.md` with demo logins, `CHANGELOG.md`, `docs/USER_GUIDE_BN.md`.
 - [ ] **Phase 13 — Native mobile apps (Android + iOS)**: see §6.
 
 ## 6. Mobile apps (Android + iOS)
