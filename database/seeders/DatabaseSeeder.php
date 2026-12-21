@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -21,7 +22,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Mkodex Super Admin',
                 'phone' => '01700000000',
-                'password' => 'password',
+                'password' => config('app.initial_admin_password') ?: (app()->isProduction() ? Str::random(48) : 'password'),
                 'status' => User::STATUS_ACTIVE,
                 'email_verified_at' => now(),
             ],

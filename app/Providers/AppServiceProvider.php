@@ -8,14 +8,20 @@ use App\Modules\Billing\Events\InvoiceGenerated;
 use App\Modules\Billing\Events\PaymentVerified;
 use App\Modules\Billing\Events\PaymentVoided;
 use App\Modules\Billing\Listeners\BillOnActivation;
+use App\Modules\Billing\Models\Invoice;
+use App\Modules\Billing\Models\Payment;
 use App\Modules\Core\Policies\UserPolicy;
 use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Core\Services\SettingsService;
+use App\Modules\Reports\Events\DashboardChanged;
 use App\Modules\Resellers\Listeners\ResellerBillingListener;
 use App\Modules\Resellers\Models\ResellerTransaction;
 use App\Modules\Subscribers\Events\SubscriberStatusChanged;
+use App\Modules\Subscribers\Models\Subscriber;
+use App\Modules\Support\Models\Ticket;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\DevCommands;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
@@ -68,6 +74,16 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(PaymentVerified::class, [BookkeepingService::class, 'verified']);
         Event::listen(PaymentVoided::class, [BookkeepingService::class, 'voided']);
         ResellerTransaction::created(fn (ResellerTransaction $transaction) => app(BookkeepingService::class)->recharge($transaction));
+
+        if (config('broadcasting.default') === 'reverb') {
+            DevCommands::artisan('reverb:start', 'reverb');
+        }
+        foreach ([Invoice::class, Payment::class,
+            Subscriber::class, Ticket::class] as $model) {
+            $model::saved([DashboardChanged::class, 'notify']);
+            $model::deleted([DashboardChanged::class, 'notify']);
+        }
+        Event::listen(SubscriberStatusChanged::class, [DashboardChanged::class, 'notify']);
 
         Route::pattern('locale', 'bn|en');
 

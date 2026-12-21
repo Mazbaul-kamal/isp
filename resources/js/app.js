@@ -55,3 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 });
+
+const dashboard = document.querySelector('[data-office-dashboard]');
+if (dashboard) {
+    import('./modules/dashboard').then(({initDashboard}) => initDashboard(dashboard));
+}

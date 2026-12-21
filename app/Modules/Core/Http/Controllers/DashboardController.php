@@ -5,6 +5,7 @@ namespace App\Modules\Core\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Modules\Core\Services\ModuleRegistry;
+use App\Modules\Reports\Services\DashboardMetrics;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -12,7 +13,7 @@ use Spatie\Activitylog\Models\Activity;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View|RedirectResponse
+    public function __invoke(DashboardMetrics $dashboard): View|RedirectResponse
     {
         // Reseller logins have their own panel.
         if (auth()->user()?->reseller_id && app(ModuleRegistry::class)->isEnabled('resellers')) {
@@ -29,6 +30,7 @@ class DashboardController extends Controller
             return redirect()->route('technician.home');
         }
 
+        abort_if(request()->user()->reseller_id !== null, 403);
         Gate::authorize('dashboard.view');
 
         $staff = User::query()->toBase()
@@ -41,9 +43,18 @@ class DashboardController extends Controller
 
         return view('core.dashboard', [
             'staff' => $staff,
+            'metrics' => $dashboard->forUser(request()->user()),
             'recentActivity' => auth()->user()?->can('audit.view')
                 ? Activity::query()->with('causer')->latest()->limit(8)->get()
                 : collect(),
         ]);
+    }
+
+    public function metrics(DashboardMetrics $dashboard): View
+    {
+        Gate::authorize('dashboard.view');
+        abort_if(request()->user()->reseller_id !== null, 403);
+
+        return view('core.dashboard-metrics', ['metrics' => $dashboard->forUser(request()->user())]);
     }
 }

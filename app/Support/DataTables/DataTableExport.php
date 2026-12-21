@@ -44,6 +44,13 @@ class DataTableExport implements FromQuery, ShouldAutoSize, WithHeadings, WithMa
      */
     public function map($row): array
     {
-        return array_map(fn (Column $c) => $c->plain($row), $this->columns);
+        return array_map(function (Column $column) use ($row): string|int|float|null {
+            $value = $column->plain($row);
+            if (is_string($value) && ! is_numeric($value) && preg_match('/^\s*[=+@-]/u', $value)) {
+                return "'".$value;
+            }
+
+            return $value;
+        }, $this->columns);
     }
 }

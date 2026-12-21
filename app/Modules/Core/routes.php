@@ -18,6 +18,7 @@ Route::post('locale/{locale}', [PreferenceController::class, 'locale'])->name('l
 Route::middleware(['auth', '2fa.admin'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
+    Route::get('dashboard/metrics', [DashboardController::class, 'metrics'])->name('dashboard.metrics');
     Route::post('theme', [PreferenceController::class, 'theme'])->name('theme.update');
     Route::get('search', SearchController::class)->name('search');
 

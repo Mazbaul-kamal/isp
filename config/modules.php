@@ -208,6 +208,16 @@ return [
         ],
     ],
 
+    'reports' => [
+        'name' => 'Reports',
+        'toggleable' => true,
+        'permissions' => ['reports.view' => 'View operational reports'],
+        'navigation' => [[
+            'group' => 'Overview', 'order' => 0,
+            'items' => [['label' => 'Reports', 'route' => 'reports.index', 'active' => 'reports.*', 'icon' => 'bar-chart-line', 'permission' => 'reports.view']],
+        ]],
+    ],
+
     'accounts' => [
         'name' => 'Accounts & HR',
         'toggleable' => true,

@@ -8,6 +8,16 @@
         </x-slot:actions>
     </x-page-header>
 
+    <div data-office-dashboard data-url="{{ route('dashboard.metrics') }}"
+        @if(config('broadcasting.default') === 'reverb')
+            data-key="{{ config('broadcasting.connections.reverb.key') }}" data-host="{{ config('broadcasting.connections.reverb.options.host') }}"
+            data-port="{{ config('broadcasting.connections.reverb.options.port') }}" data-scheme="{{ config('broadcasting.connections.reverb.options.scheme') }}"
+            data-auth="{{ url('/broadcasting/auth') }}"
+        @endif>
+        @include('core.dashboard-metrics')
+    </div>
+
+    @can('users.view')
     <div class="row g-3 mb-4">
         <div class="col-sm-6 col-xl-3">
             <x-stat-card :label="__('Staff users')" :value="num($staff->total)" icon="people" tone="primary" :href="auth()->user()->can('users.view') ? route('users.index') : null" />
@@ -24,6 +34,7 @@
         </div>
     </div>
 
+    @endcan
     <div class="row g-3">
         <div class="col-lg-7">
             <x-card :title="__('Recent activity')" :subtitle="__('Latest changes across the system')" :flush="true">

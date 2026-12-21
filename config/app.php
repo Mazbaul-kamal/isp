@@ -31,7 +31,9 @@ return [
 
     'product_domain' => 'isp.mkodex.com',
 
-    'version' => '0.10.0',
+    'demo_staff_password' => env('DEMO_STAFF_PASSWORD'),
+    'initial_admin_password' => env('INITIAL_ADMIN_PASSWORD'),
+    'version' => '0.11.0',
 
     'vendor' => [
         'name' => 'Mkodex',

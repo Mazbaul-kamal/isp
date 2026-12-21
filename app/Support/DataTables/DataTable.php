@@ -147,25 +147,27 @@ abstract class DataTable
         $length = min(max((int) $request->input('length', 25), 1), 500);
         $start = max((int) $request->input('start', 0), 0);
 
+        $columns = $this->columns();
         $rows = $filtered->skip($start)->take($length)->get();
 
         return response()->json([
             'draw' => (int) $request->input('draw', 1),
             'recordsTotal' => $total,
             'recordsFiltered' => $filteredCount,
-            'data' => $rows->map(fn (Model $row): array => $this->row($row))->all(),
+            'data' => $rows->map(fn (Model $row): array => $this->row($row, $columns))->all(),
         ]);
     }
 
     /**
+     * @param  list<Column>  $columns
      * @param  TModel  $row
      * @return array<string, mixed>
      */
-    protected function row(Model $row): array
+    protected function row(Model $row, array $columns): array
     {
         $data = ['DT_RowId' => 'row-'.$row->getKey(), '_id' => $row->getKey()];
 
-        foreach ($this->columns() as $column) {
+        foreach ($columns as $column) {
             $data[$column->key] = $column->html($row);
         }
 

@@ -44,7 +44,7 @@ class SubscriberDataTable extends DataTable
                     ->orWhere('name_bn', 'like', "%{$term}%")
                     ->orWhere('phone', 'like', '%'.Format::toAsciiDigits($term).'%')
                     ->orWhere('pppoe_username', 'like', "%{$term}%")
-                    ->orWhere('nid', Format::toAsciiDigits($term)))
+                    ->when(auth()->user()?->can('subscribers.kyc'), fn (Builder $q) => $q->orWhere('nid', Format::toAsciiDigits($term))))
                 ->render(fn (Subscriber $s): string => '<a class="fw-medium text-reset" href="'.e(route('subscribers.show', $s)).'">'.e($s->name).'</a>'
                     .'<div class="small text-body-secondary">'.e(Format::digits($s->phone ?? '—')).($s->name_bn ? ' · '.e($s->name_bn) : '').'</div>')
                 ->exportUsing(fn (Subscriber $s): string => $s->name),

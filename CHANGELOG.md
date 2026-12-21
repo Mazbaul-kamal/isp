@@ -2,6 +2,13 @@
 
 All notable changes to Mkodex ISP are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.11.0] - 2026-12-21
+
+- Added a zone-aware dashboard with six months of billing and collection figures, subscriber churn, package mix, ticket totals and sampled router sessions. Private Reverb notifications refresh the signed-in view.
+- Added ten permission-scoped reports with filtered Excel and PDF downloads.
+- Added the Sky Link Broadband presentation dataset and staff logins for every role.
+- Indexed verified collections by date, limited subscriber identity searches to KYC-authorized users, and hardened spreadsheet exports and first-time production admin seeding.
+
 ## [0.10.0] - 2026-12-20
 
 ### Added
