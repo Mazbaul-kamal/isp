@@ -18,6 +18,7 @@ use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Subscribers\Services\SubscriberNetworkService;
 use App\Modules\Support\Models\Ticket;
 use App\Modules\Support\Models\TicketCategory;
+use App\Support\DemoAccess;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -61,7 +62,7 @@ class DemoSeeder extends Seeder
             $staff = [];
             $password = config('app.demo_staff_password') ?: Str::password(24);
             foreach (array_keys(RolePermissionSeeder::ROLE_DEFAULTS) as $role) {
-                $user = User::create(['name' => 'Sky Link '.$role, 'email' => Str::slug($role).'@skylink.example', 'password' => $password, 'status' => 'active']);
+                $user = User::create(['name' => 'Sky Link '.$role, 'email' => Str::slug($role).'@skylink.example', 'password' => $role === 'Super Admin' && DemoAccess::enabled() ? Str::password(32) : $password, 'status' => 'active']);
                 if ($role === 'Reseller') {
                     $user->forceFill(['reseller_id' => $resellers[0]->id])->save();
                 }

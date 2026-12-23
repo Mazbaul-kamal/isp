@@ -1750,5 +1750,19 @@
     "Collected": "আদায়",
     "Reports": "রিপোর্ট",
     "This month": "এই মাস",
-    "PDF includes up to :limit filtered rows. Excel includes all matches.": "পিডিএফে ফিল্টার অনুযায়ী সর্বোচ্চ :limitটি সারি থাকে। এক্সেলে সব মিল পাওয়া সারি থাকে।"
+    "PDF includes up to :limit filtered rows. Excel includes all matches.": "পিডিএফে ফিল্টার অনুযায়ী সর্বোচ্চ :limitটি সারি থাকে। এক্সেলে সব মিল পাওয়া সারি থাকে।",
+    "Demo accounts: sign in with one click": "ডেমো অ্যাকাউন্ট: এক ক্লিকে লগইন",
+    "Full view of the business": "পুরো ব্যবসার তদারকি",
+    "Daily operations and reports": "দৈনন্দিন কাজ ও রিপোর্ট",
+    "Bills, payments and dues": "বিল, পেমেন্ট ও বকেয়া",
+    "Field collection and receipts": "মাঠে আদায় ও রসিদ",
+    "Connections, repairs and stock": "সংযোগ, মেরামত ও স্টক",
+    "Complaints and customer service": "অভিযোগ ও গ্রাহকসেবা",
+    "Own customers and balance": "নিজের গ্রাহক ও ব্যালেন্স",
+    "Self-care portal (mobile)": "সেলফ-কেয়ার পোর্টাল (মোবাইল)",
+    "No code needed": "কোড লাগবে না",
+    "or": "অথবা",
+    "Login details of a demo account cannot be changed.": "ডেমো অ্যাকাউন্টের লগইন তথ্য পরিবর্তন করা যাবে না।",
+    "Show :count more accounts": "আরও :countটি অ্যাকাউন্ট দেখুন",
+    "Show fewer accounts": "কম দেখুন"
 }

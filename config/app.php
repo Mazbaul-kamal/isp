@@ -31,6 +31,7 @@ return [
 
     'product_domain' => 'isp.mkodex.com',
 
+    'demo_login' => (bool) env('DEMO_LOGIN', false),
     'demo_staff_password' => env('DEMO_STAFF_PASSWORD'),
     'initial_admin_password' => env('INITIAL_ADMIN_PASSWORD'),
     'version' => '0.12.0',

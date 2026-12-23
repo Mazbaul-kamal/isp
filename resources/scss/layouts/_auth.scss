@@ -93,3 +93,153 @@
     font-size: 0.75rem;
     color: var(--bs-tertiary-color);
 }
+
+.demo-accounts-title {
+    font-size: 0.95rem;
+    font-weight: 650;
+    margin-bottom: 0.75rem;
+
+    .bi {
+        color: var(--bs-warning);
+    }
+}
+
+.demo-accounts-grid {
+    display: grid;
+    gap: 0.625rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 400px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    form {
+        display: flex;
+        min-width: 0;
+    }
+}
+
+.demo-card {
+    display: flex;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 0.75rem;
+    text-align: start;
+    color: var(--bs-body-color);
+    background: rgba(var(--bs-primary-rgb), 0.07);
+    border: 1px dashed var(--bs-primary-border-subtle);
+    border-radius: 0.75rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        border-color: var(--bs-primary);
+        box-shadow: var(--mk-shadow);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--bs-primary);
+        outline-offset: 2px;
+    }
+
+    > .bi {
+        font-size: 1.15rem;
+        line-height: 1.4;
+        color: var(--bs-primary-text-emphasis);
+    }
+}
+
+.demo-card-body {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+}
+
+.demo-card-role {
+    font-weight: 650;
+}
+
+.demo-card-about {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.25rem;
+}
+
+.demo-card-login {
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.demo-accounts-more {
+    margin-top: 0.625rem;
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        padding: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--bs-link-color);
+        cursor: pointer;
+        list-style: none;
+        border-radius: 0.5rem;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            background: var(--mk-hover-bg);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--bs-primary);
+            outline-offset: 2px;
+        }
+
+        .bi {
+            transition: transform 0.15s ease;
+        }
+    }
+
+    .when-open {
+        display: none;
+    }
+
+    &[open] {
+        .when-closed {
+            display: none;
+        }
+
+        .when-open {
+            display: inline;
+        }
+
+        summary {
+            margin-bottom: 0.625rem;
+
+            .bi {
+                transform: rotate(180deg);
+            }
+        }
+    }
+}
+
+.demo-accounts-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
+    color: var(--bs-secondary-color);
+
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+        border-top: 1px solid var(--bs-border-color);
+    }
+}

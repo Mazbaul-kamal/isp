@@ -4,6 +4,7 @@ namespace App\Modules\Portal\Http\Controllers;
 
 use App\Modules\Portal\Services\PortalOtpService;
 use App\Modules\Subscribers\Models\Subscriber;
+use App\Support\DemoAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -70,6 +71,18 @@ class PortalAuthController extends PortalBaseController
         if ($subscriber === null) {
             return redirect()->route('portal.accounts');
         }
+
+        return $this->signIn($request, $subscriber);
+    }
+
+    /**
+     * Open the sample customer on a public presentation site.
+     */
+    public function demo(Request $request): RedirectResponse
+    {
+        $subscriber = DemoAccess::customer();
+        abort_if($subscriber === null, 404);
+        $request->session()->regenerate();
 
         return $this->signIn($request, $subscriber);
     }

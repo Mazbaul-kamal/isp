@@ -20,7 +20,9 @@ use App\Modules\Resellers\Models\ResellerTransaction;
 use App\Modules\Subscribers\Events\SubscriberStatusChanged;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Support\Models\Ticket;
+use App\Support\DemoAccess;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Contracts\Auth\Access\Gate as GateContract;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\DevCommands;
 use Illuminate\Http\Request;
@@ -40,6 +42,12 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(SettingsService::class);
         $this->app->singleton(ModuleRegistry::class);
+
+        // Public demo logins cannot change settings, roles or staff accounts. Registered here, before
+        // the permission package boots, because the first check to answer wins.
+        $this->callAfterResolving(GateContract::class, function (GateContract $gate): void {
+            $gate->before(fn (User $user, string $ability): ?bool => DemoAccess::blocks($user, $ability) ? false : null);
+        });
     }
 
     public function boot(): void
@@ -50,6 +58,8 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(fn () => Password::min(8)->letters()->numbers());
 
         Gate::policy(User::class, UserPolicy::class);
+
+        User::updating(fn (User $user) => DemoAccess::protectCredentials($user));
 
         // Super Admin (Mkodex) passes every permission check.
         Gate::before(fn (User $user): ?bool => $user->hasRole('Super Admin') ? true : null);

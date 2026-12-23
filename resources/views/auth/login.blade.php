@@ -5,6 +5,8 @@
     <h1 class="h3 mb-1">{{ __('Welcome back') }}</h1>
     <p class="text-body-secondary mb-4">{{ __('Sign in with your email or mobile number.') }}</p>
 
+    @include('auth.partials.demo-accounts')
+
     <form method="POST" action="{{ route('login') }}" novalidate>
         @csrf
         <x-form.input name="login" :label="__('Email or mobile number')" icon="person" required autofocus autocomplete="username" placeholder="01XXXXXXXXX" />

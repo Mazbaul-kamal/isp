@@ -25,6 +25,7 @@ Route::prefix('portal')->name('portal.')->group(function () {
     Route::controller(PortalAuthController::class)->group(function () {
         Route::get('login', 'showLogin')->name('login');
         Route::post('login', 'send')->middleware('throttle:10,1')->name('login.send');
+        Route::post('demo', 'demo')->middleware('throttle:10,1')->name('demo');
         Route::get('verify', 'showVerify')->name('verify');
         Route::post('verify', 'verify')->middleware('throttle:10,1')->name('verify.check');
         Route::get('accounts', 'accounts')->name('accounts');
