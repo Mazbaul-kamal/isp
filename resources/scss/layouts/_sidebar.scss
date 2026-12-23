@@ -9,7 +9,7 @@
     color: rgba(#fff, 0.82);
     background:
         linear-gradient(180deg, rgba(shade-color($primary, 45%), 0.86), rgba(shade-color($primary, 68%), 0.97)),
-        mk-network-pattern('%23ffffff') 0 0 / 120px 104px,
+        mk-network-pattern('%23ffffff') 0 0 / 50px 45px,
         shade-color($primary, 55%);
     --bs-border-color: #{rgba(#fff, 0.12)};
     --mk-hover-bg: #{rgba(#fff, 0.07)};
