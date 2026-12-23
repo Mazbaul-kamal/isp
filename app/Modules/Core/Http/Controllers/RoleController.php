@@ -22,7 +22,9 @@ class RoleController extends Controller
     {
         Gate::authorize('roles.view');
 
-        return $table->respond($request) ?? view('core.roles.index', ['table' => $table]);
+        return $table->respond($request) ?? view('core.roles.index', [
+            'roles' => $table->query($request)->orderBy('id')->get(),
+        ]);
     }
 
     public function create(): View

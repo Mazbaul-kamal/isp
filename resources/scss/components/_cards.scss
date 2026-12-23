@@ -36,7 +36,45 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
+    position: relative;
     margin-bottom: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(100deg, rgba(var(--bs-primary-rgb), 0.09), transparent 75%), var(--mk-surface);
+    border: 1px solid var(--bs-border-color);
+    border-radius: $border-radius-lg;
+    box-shadow: var(--mk-shadow);
+
+    // Decoration sits below the content so header dropdowns stay on top and are not clipped.
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+    }
+
+    &::before {
+        inset: 0 0 0 auto;
+        width: min(28rem, 60%);
+        background: mk-network-pattern('%230B7A5A') right top / 120px 104px;
+        border-radius: inherit;
+        opacity: 0.16;
+        mask-image: linear-gradient(to left, #000, transparent);
+    }
+
+    &::after {
+        inset: auto 0.5rem 0;
+        height: 2px;
+        background: linear-gradient(90deg, $primary, $mk-gold 55%, transparent);
+    }
+
+    > * {
+        position: relative;
+        z-index: 2;
+    }
+
+    @include media-breakpoint-down(sm) {
+        padding: 1rem;
+    }
 
     .page-title {
         font-size: 1.5rem;
@@ -150,4 +188,31 @@
 .dashboard-breakdown {
     max-height: 16rem;
     overflow-y: auto;
+}
+
+.role-card-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.2rem;
+    color: #fff;
+    background: linear-gradient(145deg, tint-color($primary, 12%), shade-color($primary, 20%));
+    border-radius: 0.75rem;
+}
+
+.role-card-name {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.role-card-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
 }

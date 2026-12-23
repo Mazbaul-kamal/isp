@@ -21,31 +21,36 @@
             </div>
         </x-card>
 
-        <div class="row g-3">
-            @foreach ($groups as $key => $group)
-                <div class="col-md-6 col-xl-4">
-                    <div class="permission-group h-100">
-                        <div class="permission-group-header">
-                            <strong>{{ __($group['name']) }}</strong>
-                            <div class="form-check form-switch m-0">
-                                <input class="form-check-input" type="checkbox" id="all-{{ $key }}" data-check-all="{{ $key }}">
-                                <label class="form-check-label small" for="all-{{ $key }}">{{ __('All') }}</label>
+        <x-card :title="__('Permissions')">
+            <x-slot:actions>
+                <button type="button" class="btn btn-sm btn-ghost" data-check-set="permissions" data-check-value="1">{{ __('Select all') }}</button>
+                <button type="button" class="btn btn-sm btn-ghost" data-check-set="permissions" data-check-value="0">{{ __('Clear all') }}</button>
+            </x-slot:actions>
+
+            <div data-check-scope="permissions">
+                @foreach ($groups as $key => $group)
+                    <fieldset class="permission-row" data-check-scope="{{ $key }}">
+                        <legend class="visually-hidden">{{ __($group['name']) }}</legend>
+                        <div class="permission-row-name">
+                            <strong aria-hidden="true">{{ __($group['name']) }}</strong>
+                            <div class="small">
+                                <button type="button" class="permission-row-link" data-check-set="{{ $key }}" data-check-value="1">{{ __('All') }}</button>
+                                <span aria-hidden="true">·</span>
+                                <button type="button" class="permission-row-link" data-check-set="{{ $key }}" data-check-value="0">{{ __('None') }}</button>
                             </div>
                         </div>
-                        @foreach ($group['permissions'] as $permission => $label)
-                            <div class="permission-item form-check d-flex gap-2 ps-3 pe-3 m-0">
-                                <input class="form-check-input ms-0 mt-1 flex-shrink-0" type="checkbox" name="permissions[]" value="{{ $permission }}" id="p-{{ $permission }}" data-check-group="{{ $key }}"
-                                    @checked(in_array($permission, old('permissions', $granted), true))>
-                                <label class="form-check-label" for="p-{{ $permission }}">
-                                    {{ __($label) }}
-                                    <code class="d-block">{{ $permission }}</code>
+                        <div class="permission-row-chips">
+                            @foreach ($group['permissions'] as $permission => $label)
+                                <label class="permission-chip" title="{{ $permission }}">
+                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="{{ $permission }}" @checked(in_array($permission, old('permissions', $granted), true))>
+                                    <span>{{ __($label) }}</span>
                                 </label>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endforeach
-        </div>
+                            @endforeach
+                        </div>
+                    </fieldset>
+                @endforeach
+            </div>
+        </x-card>
 
         @error('permissions')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
 

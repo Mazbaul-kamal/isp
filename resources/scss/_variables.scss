@@ -3,6 +3,12 @@
 // Brand
 $mk-green: #0B7A5A;      // Mkodex deep green
 $mk-blue: #1E6BFF;       // electric blue accent
+$mk-gold: #d9a441;       // warm highlight on deep green
+
+// Linked network nodes, used faintly behind the sidebar and page headers.
+@function mk-network-pattern($stroke) {
+    @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' fill='none' stroke='#{$stroke}'%3E%3Cpath d='M30 0 60 17v35L30 69 0 52V17zM90 0l30 17v35L90 69 60 52V17zM60 52l30 17v35M60 52 30 69v35'/%3E%3Ccircle cx='60' cy='17' r='3'/%3E%3Ccircle cx='60' cy='52' r='4'/%3E%3Ccircle cx='30' cy='69' r='3'/%3E%3Ccircle cx='90' cy='69' r='3'/%3E%3C/svg%3E");
+}
 
 // Slate neutrals
 $slate-50: #f8fafc;

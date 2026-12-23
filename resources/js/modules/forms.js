@@ -182,6 +182,17 @@ function initCheckAll(root) {
     });
 }
 
+// "All / None" buttons: <button data-check-set="scope" data-check-value="1|0"> ticks every box inside [data-check-scope="scope"].
+function initCheckSets(root) {
+    root.querySelectorAll('[data-check-set]').forEach((button) => {
+        button.addEventListener('click', () => {
+            root.querySelectorAll(`[data-check-scope="${button.dataset.checkSet}"] input[type="checkbox"]`).forEach((box) => {
+                box.checked = button.dataset.checkValue === '1';
+            });
+        });
+    });
+}
+
 export function initForms(root = document) {
     initLoadingButtons(root);
     initSelects(root);
@@ -191,4 +202,5 @@ export function initForms(root = document) {
     initFilePreviews(root);
     initInlineValidation(root);
     initCheckAll(root);
+    initCheckSets(root);
 }

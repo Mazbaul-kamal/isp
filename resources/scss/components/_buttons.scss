@@ -27,6 +27,17 @@
     --bs-btn-hover-border-color: transparent;
 }
 
+.btn-soft-primary {
+    --bs-btn-color: var(--bs-primary-text-emphasis);
+    --bs-btn-bg: rgba(var(--bs-primary-rgb), 0.1);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #{$primary};
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #{shade-color($primary, 12%)};
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+}
+
 .btn-white {
     --bs-btn-bg: var(--mk-surface);
     --bs-btn-color: var(--bs-body-color);

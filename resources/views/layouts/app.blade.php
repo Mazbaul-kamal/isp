@@ -22,7 +22,7 @@
             </main>
 
             <footer class="app-footer d-flex flex-wrap justify-content-between gap-2">
-                <span>&copy; {{ num(now()->year) }} {{ setting('general.company_name') }}</span>
+                <span>&copy; {{ \App\Support\Format::digits(now()->year) }} {{ setting('general.company_name') }}</span>
                 <span>{{ config('app.product_name') }} v{{ config('app.version') }} · {{ __('Designed & Developed by') }} <a href="{{ config('app.vendor.website') }}" target="_blank" rel="noopener" class="fw-medium">Mkodex</a></span>
             </footer>
         </div>

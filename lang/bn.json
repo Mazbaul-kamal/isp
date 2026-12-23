@@ -1764,5 +1764,11 @@
     "or": "অথবা",
     "Login details of a demo account cannot be changed.": "ডেমো অ্যাকাউন্টের লগইন তথ্য পরিবর্তন করা যাবে না।",
     "Show :count more accounts": "আরও :countটি অ্যাকাউন্ট দেখুন",
-    "Show fewer accounts": "কম দেখুন"
+    "Show fewer accounts": "কম দেখুন",
+    "Each role is a set of permissions. One user can have several roles.": "প্রতিটি রোল কিছু পারমিশনের সমষ্টি। একজন ব্যবহারকারীর একাধিক রোল থাকতে পারে।",
+    "Built-in": "নির্ধারিত",
+    "Custom": "কাস্টম",
+    ":count users": ":count জন ব্যবহারকারী",
+    ":count permissions": ":countটি পারমিশন",
+    "Clear all": "সব মুছুন"
 }

@@ -70,3 +70,26 @@ it('lets a Manager view roles but not change them', function () {
     $this->actingAs($manager)->get(route('roles.index'))->assertOk();
     $this->actingAs($manager)->get(route('roles.create'))->assertForbidden();
 });
+
+it('shows each role as a card with edit links only for people who may edit', function () {
+    seedRoles();
+    $role = Role::findByName('Collector');
+
+    $this->actingAs(userWithRole())->get(route('roles.index'))->assertOk()
+        ->assertSee(__('Collector'))
+        ->assertSee(route('roles.edit', $role), false)
+        ->assertDontSee(route('roles.edit', Role::findByName('Super Admin')).'"', false);
+
+    $this->actingAs(userWithRole('Manager'))->get(route('roles.index'))->assertOk()
+        ->assertSee(__('Collector'))
+        ->assertDontSee(route('roles.edit', $role), false);
+});
+
+it('ticks the permissions a role already has', function () {
+    $admin = userWithRole();
+
+    $html = $this->actingAs($admin)->get(route('roles.edit', Role::findByName('Collector')))->assertOk()->getContent();
+
+    expect(preg_match('/value="payments\.collect"\s+checked/', $html))->toBe(1)
+        ->and(preg_match('/value="users\.delete"\s+checked/', $html))->toBe(0);
+});
