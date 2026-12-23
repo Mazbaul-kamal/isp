@@ -10,6 +10,7 @@ use App\Modules\Billing\Models\LedgerEntry;
 use App\Modules\Billing\Models\Payment;
 use App\Modules\Billing\Models\PaymentAllocation;
 use App\Modules\Billing\Models\SubscriberCharge;
+use App\Modules\Mobile\Services\CustomerPush;
 use App\Modules\Subscribers\Models\ConnectionRequest;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Subscribers\Models\SubscriberPackageChange;
@@ -329,6 +330,7 @@ class BillingService
                 foreach ($invoices as $invoice) {
                     $invoice->forceFill(['reminded_at' => now()])->saveQuietly();
 
+                    CustomerPush::notify(Subscriber::query()->whereKey($invoice->subscriber_id), 'bill_due');
                     if ($this->notifier->reminder($invoice)) {
                         $count++;
                     }

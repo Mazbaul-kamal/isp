@@ -48,7 +48,7 @@ class PortalTicketController extends PortalBaseController
         ], [], ['category_id' => __('Problem'), 'subject' => __('Subject'), 'description' => __('Details')]);
 
         if ($subscriber->tickets()->whereIn('status', Ticket::ACTIVE_STATUSES)->count() >= self::MAX_OPEN) {
-            return back()->withInput()->with('error', __('You already have :count open complaints. We will contact you soon.', ['count' => self::MAX_OPEN]));
+            return back()->exceptInput(...self::PRIVATE_INPUT)->with('error', __('You already have :count open complaints. We will contact you soon.', ['count' => self::MAX_OPEN]));
         }
 
         $ticket = $this->tickets->create([...$data, 'subscriber_id' => $subscriber->id, 'channel' => 'portal', 'priority' => 'normal']);

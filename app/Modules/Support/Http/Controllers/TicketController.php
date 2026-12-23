@@ -108,7 +108,7 @@ class TicketController extends Controller
         try {
             $this->tickets->progress($ticket, $request->validated('status'), $request->validated('note'), $request->photos());
         } catch (InvalidArgumentException $e) {
-            return back()->withInput()->with('error', $e->getMessage());
+            return back()->exceptInput(...self::PRIVATE_INPUT)->with('error', $e->getMessage());
         }
 
         return redirect()->route('tickets.show', $ticket)->with('success', __('Ticket updated.'));

@@ -62,12 +62,14 @@ class ApiConnection implements RouterOsConnection
     {
         if ($this->client === null) {
             try {
+                $tlsOptions = config('services.routeros.tls_options');
                 $this->client = new Client([
                     'host' => $this->host,
                     'port' => $this->port,
                     'user' => $this->username,
                     'pass' => $this->password,
                     'ssl' => $this->ssl,
+                    ...($this->ssl && is_array($tlsOptions) ? ['ssl_options' => $tlsOptions] : []),
                     'timeout' => $this->timeout,
                     'socket_timeout' => $this->timeout + 5,
                     'attempts' => 1,

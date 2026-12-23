@@ -78,7 +78,7 @@ class SettingsRequest extends FormRequest
                 'driver' => ['required', Rule::in(array_keys(SmsManager::DRIVERS))],
                 'sender_id' => ['nullable', 'required_unless:driver,log', 'string', 'max:30'],
                 'api_key' => ['nullable', 'string', 'max:255'],
-                'api_url' => ['nullable', 'url', 'max:255'],
+                'api_url' => ['nullable', $this->input('api_url') === setting('sms.api_url') ? 'url' : 'url:https', 'max:255'],
             ],
             'billing' => [
                 'cycle' => ['required', Rule::in(['billing_day', 'fixed_date'])],

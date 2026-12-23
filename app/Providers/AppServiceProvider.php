@@ -13,6 +13,7 @@ use App\Modules\Billing\Models\Payment;
 use App\Modules\Core\Policies\UserPolicy;
 use App\Modules\Core\Services\ModuleRegistry;
 use App\Modules\Core\Services\SettingsService;
+use App\Modules\Mobile\Services\CustomerPush;
 use App\Modules\Reports\Events\DashboardChanged;
 use App\Modules\Resellers\Listeners\ResellerBillingListener;
 use App\Modules\Resellers\Models\ResellerTransaction;
@@ -73,6 +74,7 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(PaymentVerified::class, [ResellerBillingListener::class, 'paymentVerified']);
         Event::listen(PaymentVoided::class, [ResellerBillingListener::class, 'paymentVoided']);
 
+        Event::listen(PaymentVerified::class, fn (PaymentVerified $event) => CustomerPush::notify(Subscriber::query()->whereKey($event->payment->subscriber_id), 'payment_verified'));
         Event::listen(PaymentVerified::class, [BookkeepingService::class, 'verified']);
         Event::listen(PaymentVoided::class, [BookkeepingService::class, 'voided']);
         ResellerTransaction::created(fn (ResellerTransaction $transaction) => app(BookkeepingService::class)->recharge($transaction));

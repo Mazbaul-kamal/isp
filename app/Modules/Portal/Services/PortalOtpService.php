@@ -8,6 +8,7 @@ use App\Modules\Subscribers\Models\Subscriber;
 use App\Rules\BdPhone;
 use App\Support\Format;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 
@@ -66,8 +67,13 @@ class PortalOtpService
         }
 
         RateLimiter::hit($ipKey, 3600);
-        $phone = $this->resolvePhone($identifier);
+        $identifierKey = 'portal-otp-identifier:'.hash('sha256', mb_strtolower(trim($identifier)));
+        if (RateLimiter::tooManyAttempts($identifierKey, 1)) {
+            return false;
+        }
+        RateLimiter::hit($identifierKey, 60);
 
+        $phone = $this->resolvePhone($identifier);
         if ($phone === null) {
             return true;
         }
@@ -76,7 +82,7 @@ class PortalOtpService
         $hourKey = 'portal-otp-hour:'.$phone;
 
         if (RateLimiter::tooManyAttempts($minuteKey, 1) || RateLimiter::tooManyAttempts($hourKey, 5)) {
-            return false;
+            return true;
         }
 
         RateLimiter::hit($minuteKey, 60);
@@ -107,21 +113,23 @@ class PortalOtpService
             return null;
         }
 
-        $otp = PortalOtp::query()->where('phone', $phone)->whereNull('used_at')->where('expires_at', '>', now())->latest('id')->first();
+        return DB::transaction(function () use ($phone, $code): ?string {
+            $otp = PortalOtp::query()->where('phone', $phone)->whereNull('used_at')->where('expires_at', '>', now())->latest('id')->lockForUpdate()->first();
 
-        if ($otp === null || $otp->attempts >= self::MAX_ATTEMPTS) {
-            return null;
-        }
+            if ($otp === null || $otp->attempts >= self::MAX_ATTEMPTS) {
+                return null;
+            }
 
-        if (! Hash::check(Format::toAsciiDigits(trim($code)), $otp->code_hash)) {
-            $otp->increment('attempts');
+            if (! Hash::check(Format::toAsciiDigits(trim($code)), $otp->code_hash)) {
+                $otp->increment('attempts');
 
-            return null;
-        }
+                return null;
+            }
 
-        $otp->forceFill(['used_at' => now()])->save();
+            $otp->forceFill(['used_at' => now()])->save();
 
-        return $phone;
+            return $phone;
+        });
     }
 
     /**

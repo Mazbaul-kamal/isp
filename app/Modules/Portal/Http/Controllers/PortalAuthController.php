@@ -30,7 +30,7 @@ class PortalAuthController extends PortalBaseController
         $data = $request->validate(['login' => ['required', 'string', 'max:60']], [], ['login' => __('Mobile number or customer ID')]);
 
         if (! $this->otp->send($data['login'], $request->ip())) {
-            return back()->withInput()->withErrors(['login' => __('Please wait a minute before asking for another code.')]);
+            return back()->exceptInput(...self::PRIVATE_INPUT)->withErrors(['login' => __('Please wait a minute before asking for another code.')]);
         }
 
         $request->session()->put('portal.login', $data['login']);

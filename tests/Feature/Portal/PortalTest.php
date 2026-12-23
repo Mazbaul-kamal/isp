@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 beforeEach(function () {
     app(SettingsService::class)->set(['network.demo_mode' => true, 'portal.bkash_number' => '01700000099']);
@@ -81,6 +82,7 @@ it('does not reveal unknown numbers and limits code requests', function () {
     Queue::fake();
     $this->post(route('portal.login.send'), ['login' => '01999999999'])->assertRedirect(route('portal.verify'));
     Queue::assertNothingPushed();
+    $this->post(route('portal.login.send'), ['login' => '01999999999'])->assertSessionHasErrors('login');
 
     $this->post(route('portal.login.send'), ['login' => '01711000111'])->assertRedirect(route('portal.verify'));
     $this->post(route('portal.login.send'), ['login' => '01711000111'])->assertSessionHasErrors('login');
@@ -220,4 +222,23 @@ it('saves the portal settings', function () {
     ])->assertRedirect();
 
     expect(setting('portal.bkash_number'))->toBe('01811000222');
+});
+
+it('signs into the customer API and records a retried wallet payment only once', function () {
+    seedRoles();
+    Notification::fake();
+    Queue::fake();
+    $this->postJson('/api/v1/customer/otp', ['login' => $this->subscriber->code])->assertOk();
+    $sms = Queue::pushed(SendSmsJob::class)->sole();
+    expect(preg_match('/[0-9]{6}/', $sms->message, $matches))->toBe(1);
+    $token = $this->postJson('/api/v1/customer/login', ['login' => $this->subscriber->code, 'code' => $matches[0]])
+        ->assertOk()->json('token');
+    $this->withToken($token)->getJson('/api/v1/customer/home')->assertOk()->assertJsonPath('id', $this->subscriber->id);
+    $this->withHeader('Idempotency-Key', (string) Str::uuid());
+    $data = ['method' => 'bkash', 'amount' => '300', 'trx_id' => 'TESTWALLET01', 'sender_number' => $this->subscriber->phone];
+    $first = $this->postJson('/api/v1/customer/payments', $data)->assertCreated();
+    $this->postJson('/api/v1/customer/payments', $data)->assertCreated()->assertExactJson($first->json());
+    expect(Payment::where('trx_id', 'TESTWALLET01')->count())->toBe(1);
+    $this->deleteJson('/api/v1/customer/session')->assertOk();
+    $this->assertDatabaseCount('personal_access_tokens', 0);
 });

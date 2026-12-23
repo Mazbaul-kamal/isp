@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Services;
 
+use App\Modules\Mobile\Services\CustomerPush;
 use App\Modules\Network\Models\Zone;
 use App\Modules\Subscribers\Models\Subscriber;
 use App\Modules\Support\Models\Outage;
@@ -31,6 +32,9 @@ class OutageService
             return $outage;
         });
 
+        if (config('services.mobile_push.project')) {
+            CustomerPush::notify(Subscriber::query()->where('status', 'active')->whereIn('zone_id', $this->zoneIds($outage)), 'outage');
+        }
         if ($sendSms) {
             $sent = $this->broadcast($outage, 'start');
             $outage->forceFill(['sms_count' => $sent])->save();

@@ -26,7 +26,12 @@ class NotificationController extends Controller
 
         $url = $notification->data['url'] ?? null;
 
-        return is_string($url) && str_starts_with($url, url('/')) ? redirect($url) : redirect()->route('notifications.index');
+        $root = rtrim(url('/'), '/');
+        if (is_string($url) && ($url === $root || str_starts_with($url, $root.'/'))) {
+            return redirect()->away($url);
+        }
+
+        return redirect()->route('notifications.index');
     }
 
     public function readAll(Request $request): RedirectResponse

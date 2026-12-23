@@ -36,7 +36,7 @@ class SmsManager
 
         return SmsLog::query()->create([
             'to' => $to,
-            'message' => $message,
+            'message' => $purpose === 'portal.otp' ? '[redacted]' : $message,
             'gateway' => $gateway->name(),
             'status' => $result->success ? 'sent' : 'failed',
             'purpose' => $purpose,

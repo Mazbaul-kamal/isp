@@ -23,18 +23,18 @@ class SslWirelessGateway implements SmsGateway
     public function send(string $to, string $message): SmsResult
     {
         try {
-            $response = Http::timeout(15)->acceptJson()->post($this->url ?: self::DEFAULT_URL, [
+            $response = Http::withoutRedirecting()->timeout(15)->acceptJson()->post($this->url ?: self::DEFAULT_URL, [
                 'api_token' => $this->apiToken,
                 'sid' => $this->sid,
                 'msisdn' => '88'.$to,
                 'sms' => $message,
                 'csms_id' => Str::upper(Str::random(20)),
             ]);
-        } catch (Throwable $e) {
-            return new SmsResult(false, $e->getMessage());
+        } catch (Throwable) {
+            return new SmsResult(false, 'SMS provider connection failed.');
         }
 
-        return new SmsResult($response->successful() && $response->json('status') === 'SUCCESS', $response->body());
+        return new SmsResult($response->successful() && $response->json('status') === 'SUCCESS', 'HTTP '.$response->status());
     }
 
     public function name(): string

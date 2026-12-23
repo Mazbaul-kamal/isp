@@ -103,7 +103,7 @@ class PortalBillingController extends PortalBaseController
                 'note' => __('Submitted from the self-care portal'),
             ], 'portal');
         } catch (InvalidArgumentException $e) {
-            return back()->withInput()->with('error', $e->getMessage());
+            return back()->exceptInput(...self::PRIVATE_INPUT)->with('error', $e->getMessage());
         }
 
         Notification::send(User::permission('payments.verify')->active()->get(), new PortalRequestReceived(

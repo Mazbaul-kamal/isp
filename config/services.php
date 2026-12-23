@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'mobile_push' => [
+        'project' => env('FCM_PROJECT_ID'),
+        'access_token_file' => env('FCM_ACCESS_TOKEN_FILE'),
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -13,6 +17,14 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+
+    'routeros' => [
+        'tls_options' => env('ROUTEROS_TLS_VERIFY', false) ? array_filter([
+            'verify_peer' => true,
+            'verify_peer_name' => true,
+            'cafile' => env('ROUTEROS_TLS_CA_FILE'),
+        ]) : null,
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),

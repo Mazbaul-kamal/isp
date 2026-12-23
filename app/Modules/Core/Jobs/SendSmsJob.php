@@ -3,13 +3,14 @@
 namespace App\Modules\Core\Jobs;
 
 use App\Modules\Core\Sms\SmsManager;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
 /**
  * Sends one SMS in the background through the configured gateway.
  */
-class SendSmsJob implements ShouldQueue
+class SendSmsJob implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 

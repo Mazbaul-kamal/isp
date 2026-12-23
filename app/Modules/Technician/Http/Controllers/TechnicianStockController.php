@@ -59,7 +59,7 @@ class TechnicianStockController extends Controller
         try {
             $qty = $this->inventory->install($item, $user, $subscriber, $request->qty(), $request->serialIds(), $request->input('note'));
         } catch (InvalidArgumentException $e) {
-            return back()->withInput()->with('error', $e->getMessage());
+            return back()->exceptInput(...self::PRIVATE_INPUT)->with('error', $e->getMessage());
         }
 
         $message = __(':qty :unit of :item recorded at :name.', ['qty' => Format::number($qty), 'unit' => $item->unitLabel(), 'item' => $item->localName(), 'name' => $subscriber->name]);

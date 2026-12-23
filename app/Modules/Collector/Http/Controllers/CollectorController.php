@@ -105,7 +105,7 @@ class CollectorController extends Controller
         try {
             $payment = $this->payments->receive($subscriber->load('package'), $request->validated(), 'collector', $this->user($request));
         } catch (InvalidArgumentException $e) {
-            return back()->withInput()->with('error', $e->getMessage());
+            return back()->exceptInput(...self::PRIVATE_INPUT)->with('error', $e->getMessage());
         }
 
         return redirect()->route('collector.payment', $payment)->with('success', $payment->isVerified()
